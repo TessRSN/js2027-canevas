@@ -72,11 +72,21 @@ a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}:targ
 .tip:hover,.tip:focus-visible,.tip[aria-expanded=true]{background:var(--yel);color:#1b1f24}
 .pop{position:absolute;z-index:45;width:max-content;max-width:min(360px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-top:4px solid var(--yel);box-shadow:0 10px 28px rgba(0,0,0,.2);padding:12px 14px;font-size:14.5px;line-height:1.5;border-radius:4px}
 .pop strong{display:block;color:var(--head);font-size:15px}.pop ul{margin:6px 0 0;padding-left:18px}
-.pl{border-left-color:var(--blue)}.tb{border-left-color:var(--yel)}.rz{border-left-color:var(--rule)}.ex{border-left-color:var(--acc);background:var(--gsoft)}
+.pl{border-left-color:var(--blue)}.tb{border-left-color:var(--yel)}.rz{border-left-color:var(--rule)}.ex{border-left-color:var(--acc)}.ou{border-left-color:#8b95a3}
 .opt{opacity:.8}
 .lien{display:block;margin-top:4px;font-size:13px;color:var(--fil);font-style:italic}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:14px}
 .key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+
+.key+h2{margin-top:clamp(32px,4vw,52px)}
+.bar{display:flex;gap:2px;height:52px;margin:18px 0 16px}
+.bar span{display:grid;place-items:center;font-weight:700;font-size:18px;white-space:nowrap}
+.bar span:first-child{border-radius:4px 0 0 4px}.bar span:last-child{border-radius:0 4px 4px 0}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px 24px;margin:0;padding:0;list-style:none}
+.parts b,.parts span{display:block}.parts b{color:var(--head)}.parts span{font-size:14px;color:var(--mut)}.parts .n{color:var(--ink);font-size:15px;margin:2px 0}
+.parts i{display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px}
+@media(max-width:520px){.bar span{font-size:13px}}
+@media print{.bar span,.parts i,.key i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 .com{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:2px 8px;border-radius:999px;background:light-dark(#f4ecd8,#2b2412);color:light-dark(#624E11,#e6cf8f);border:1px solid light-dark(#d9c79a,#5a4a22);text-decoration:none;vertical-align:1px;white-space:nowrap}
 a.com:hover{color:light-dark(#3d300a,#fff);border-color:currentColor}
@@ -115,6 +125,7 @@ main a[href^="#"]:not(.com)::after{content:" ↓";font-size:.85em}
 <a href="#theme">Le thème</a>
 <a href="#fil-rouge">Le fil rouge</a>
 <a href="#horaire">Le programme</a>
+<a href="#temps">La répartition du temps</a>
 <a href="#comite">Questions pour le comité</a>
 </nav>
 <main>
@@ -141,35 +152,44 @@ main a[href^="#"]:not(.com)::after{content:" ↓";font-size:.85em}
 <div class="day d1">
 <h3>Jour 1 · Mardi 30 mars · Explorer ensemble</h3>
 <div class="row rz"><div class="t">8 h 30</div><div><b>Accueil et café</b></div></div>
-<div class="row pl"><div class="t">9 h 00<small>20 min</small></div><div><b>Ouverture et allocution</b><p>Reconnaissance territoriale et mot du RSN, puis 15 min d'allocution d'une personne invitée d'honneur. <a class="com" href="#q-invites">Comité · personne à inviter</a></p></div></div>
+<div class="row ou"><div class="t">9 h 00<small>20 min</small></div><div><b>Ouverture et allocution</b><p>Reconnaissance territoriale et mot du RSN, puis 15 min d'allocution d'une personne invitée d'honneur. <a class="com" href="#q-invites">Comité · personne à inviter</a></p></div></div>
 <div class="row pl"><div class="t">9 h 20<small>60 min</small></div><div><span class="fr">Fil rouge · Où en est-on?</span><b>Keynote d'ouverture</b><p>Une personne du Québec, francophone, suivie d'un échange avec la salle. <a class="com" href="#q-invites">Comité · nom à proposer</a></p></div></div>
 <div class="row rz"><div class="t">10 h 20<small>30 min</small></div><div><b>Pause réseautage</b></div></div>
-<div class="row tb"><div class="t">10 h 50<small>1 h 40</small></div><div><span class="fr">Fil rouge · Qui a besoin de quoi?</span><b>Réflexion sur de grandes thématiques</b><p>Des <button type="button" class="tip" aria-expanded="false" aria-controls="pop-th">grandes thématiques</button> choisies par le comité scientifique, chacune abordée sous deux angles : des tables <b class="grp">méthodes et décision</b> (méthodologie, IA et données, génie, industrie, décision) et des tables <b class="grp">terrain et expérience</b> (sciences sociales, santé des populations, milieux cliniques, partenaires citoyens). Les deux se mélangent ensuite en tables mixtes, sur la même thématique.</p></div></div>
+<div class="row tb"><div class="t">10 h 50<small>1 h 40</small></div><div><span class="fr">Fil rouge · Qui a besoin de quoi?</span><b>Réflexion sur de grandes thématiques</b><p>Des <button type="button" class="tip" aria-expanded="false" aria-controls="pop-th">grandes thématiques</button> qui seront choisies par le comité scientifique, chacune abordée sous deux angles : des tables <b class="grp">méthodes et décision</b> (méthodologie, IA et données, génie, industrie, décision) et des tables <b class="grp">terrain et expérience</b> (sciences sociales, santé des populations, milieux cliniques, partenaires citoyens). Les deux se mélangent ensuite en tables mixtes, sur la même thématique.</p></div></div>
 <div class="row rz"><div class="t">12 h 30<small>1 h 15</small></div><div><b>Dîner</b></div></div>
-<div class="row pl"><div class="t">13 h 45<small>30 min</small></div><div><span class="fr">Fil rouge · Qu'a-t-on appris ensemble?</span><b>Présentation des résultats</b><p>Ce qui ressort de chaque thématique, présenté à la salle.</p><span class="lien">↳ s'appuie sur la réflexion du matin</span></div></div>
-<div class="row pl"><div class="t">14 h 15<small>30 min</small></div><div><span class="vt">Vitrine</span><b>Présentations éclair de la relève</b><p>3 min et une diapo par personne, reçues par appel.</p></div></div>
+<div class="row tb"><div class="t">13 h 45<small>30 min</small></div><div><span class="fr">Fil rouge · Qu'a-t-on appris ensemble?</span><b>Présentation des résultats</b><p>Ce qui ressort de chaque thématique, présenté à la salle.</p><span class="lien">↳ s'appuie sur la réflexion du matin</span></div></div>
+<div class="row ex"><div class="t">14 h 15<small>30 min</small></div><div><span class="vt">Vitrine</span><b>Présentations éclair de la relève</b><p>3 min et une diapo par personne, reçues par appel.</p></div></div>
 <div class="row ex"><div class="t">14 h 45<small>1 h 30</small></div><div><span class="vt">Vitrine</span><b>Affiches et démos, en deux vagues</b><p>Deux vagues de 40 min : la moitié des personnes qui ont une affiche ou une démo la présente pendant que l'autre moitié visite, puis on inverse. Le jury passe voir les affiches et démos de la relève seulement, pour les prix du jour 2. Reçues par appel. Café servi.</p></div></div>
-<div class="row pl"><div class="t">16 h 15<small>15 min</small></div><div><b>Mot de clôture du jour 1</b><p>Ce qui ressort de la journée.</p></div></div>
-<div class="row rz opt"><div class="t">16 h 30</div><div><b>Cocktail : trouver sa place dans le réseau</b><p>Facultatif, jusqu'à 18 h. Pour découvrir les chantiers du RSN, le comité étudiant, le comité citoyen et les appels en cours, et s'y joindre.</p></div></div>
+<div class="row ou"><div class="t">16 h 15<small>15 min</small></div><div><b>Mot de clôture du jour 1</b><p>Ce qui ressort de la journée.</p></div></div>
+<div class="row ex opt"><div class="t">16 h 30</div><div><b>Cocktail : trouver sa place dans le réseau</b><p>Facultatif, jusqu'à 18 h. Pour découvrir les chantiers du RSN, le comité étudiant, le comité citoyen et les appels en cours, et s'y joindre.</p></div></div>
 </div>
 
 <div class="day d2">
 <h3>Jour 2 · Mercredi 31 mars · Construire ensemble</h3>
 <div class="row rz"><div class="t">8 h 30</div><div><b>Café d'accueil</b></div></div>
-<div class="row pl"><div class="t">9 h 00<small>10 min</small></div><div><b>Ouverture du jour 2</b><p>Rappel du fil rouge et de ce qui est ressorti du jour 1.</p><span class="lien">↳ s'appuie sur le jour 1</span></div></div>
+<div class="row ou"><div class="t">9 h 00<small>10 min</small></div><div><b>Ouverture du jour 2</b><p>Rappel du fil rouge et de ce qui est ressorti du jour 1.</p><span class="lien">↳ s'appuie sur le jour 1</span></div></div>
 <div class="row pl"><div class="t">9 h 10<small>60 min</small></div><div><span class="fr">Fil rouge · Qu'est-ce qui nous inspire?</span><b>Keynote inspirant</b><p>Nouvelles perspectives et innovations en cours, suivi d'un échange : qu'est-ce que ça nous inspire pour ici? <a class="com" href="#q-invites">Comité · nom à proposer</a></p></div></div>
 <div class="row rz"><div class="t">10 h 10<small>30 min</small></div><div><b>Pause réseautage</b></div></div>
 <div class="row pl"><div class="t">10 h 40<small>50 min</small></div><div><span class="fr">Fil rouge · Que peut-on faire ensemble?</span><b>Panel : inspiration d'ailleurs, en prévention et promotion de la santé</b><p>Trois personnes venues du reste du Canada ou de l'international, avec la personne du keynote. Questions de la salle. <a class="com" href="#q-invites">Comité · panélistes à proposer</a></p><span class="lien">↳ s'appuie sur le keynote du matin</span></div></div>
 <div class="row tb"><div class="t">11 h 30<small>1 h</small></div><div><span class="fr">Fil rouge · Que peut-on faire ensemble?</span><b>Atelier en tables, puis retour en salle</b><p>« Qu'est-ce qu'on aimerait voir avancer, et qu'est-ce qui aiderait? » Les idées des tables sont ensuite discutées en salle, avec les panélistes.</p><span class="lien">↳ s'appuie sur ce qu'on a entendu hier et ce matin</span></div></div>
 <div class="row rz"><div class="t">12 h 30<small>1 h 15</small></div><div><b>Dîner</b></div></div>
-<div class="row pl"><div class="t">13 h 45<small>60 min</small></div><div><span class="vt">Vitrine</span><b>Projets des membres réguliers du RSN</b><p>Des chercheuses et chercheurs membres présentent des projets reçus par appel.</p></div></div>
+<div class="row ex"><div class="t">13 h 45<small>60 min</small></div><div><span class="vt">Vitrine</span><b>Projets des membres réguliers du RSN</b><p>Des chercheuses et chercheurs membres présentent des projets reçus par appel.</p></div></div>
 <div class="row rz"><div class="t">14 h 45<small>30 min</small></div><div><b>Pause réseautage</b></div></div>
-<div class="row pl"><div class="t">15 h 15<small>15 min</small></div><div><b>Prix de la relève</b><p>Affiches et démos présentées par la relève.</p><span class="lien">↳ s'appuie sur les affiches et démos du jour 1</span></div></div>
-<div class="row pl"><div class="t">15 h 30<small>30 min</small></div><div><span class="fr">Fil rouge · Qu'est-ce qu'on lance?</span><b>Mini-clôture</b><p>La codirection dit ce qu'elle retient des deux jours et ce que le RSN va en faire, puis le mot de la fin.</p><span class="lien">↳ s'appuie sur les résultats du jour 1 et les idées de l'atelier</span></div></div>
+<div class="row ex"><div class="t">15 h 15<small>15 min</small></div><div><b>Prix de la relève</b><p>Affiches et démos présentées par la relève.</p><span class="lien">↳ s'appuie sur les affiches et démos du jour 1</span></div></div>
+<div class="row ou"><div class="t">15 h 30<small>30 min</small></div><div><span class="fr">Fil rouge · Qu'est-ce qu'on lance?</span><b>Mini-clôture</b><p>La codirection dit ce qu'elle retient des deux jours et ce que le RSN va en faire, puis le mot de la fin.</p><span class="lien">↳ s'appuie sur les résultats du jour 1 et les idées de l'atelier</span></div></div>
 <div class="row rz"><div class="t">16 h 00</div><div><b>Fin en douceur</b><p>Café et échanges libres, jusqu'à 16 h 30.</p></div></div>
 </div>
 </div>
-<div class="key"><span><i style="background:var(--blue)"></i>Plénière</span><span><i style="background:var(--yel)"></i>Travail en tables</span><span><i style="background:var(--acc)"></i>Exposition</span><span><i style="background:var(--rule)"></i>Pause et réseautage</span><span><span class="com">Comité · …</span> réflexion attendue du comité scientifique</span></div>
+<div class="key"><span><i style="background:var(--blue)"></i>Plénière scientifique</span><span><i style="background:var(--yel)"></i>Ateliers et retours en commun</span><span><i style="background:var(--acc)"></i>Place aux membres du RSN</span><span><i style="background:#8b95a3"></i>Ouvertures et clôtures</span><span><i style="background:var(--rule)"></i>Pause et repas</span><span><span class="com">Comité · …</span> réflexion attendue du comité scientifique</span></div>
+<h2 id="temps">La répartition du temps</h2>
+<p>Comment se partagent les 12 heures de contenu des deux jours, cocktail facultatif compris. Les accueils, les pauses et les repas ne sont pas comptés.</p>
+<div class="bar" role="img" aria-label="Répartition du temps : plénières scientifiques 24 %, ateliers et retours en commun 26 %, place aux membres du RSN 40 %, ouvertures et clôtures 10 %."><span style="flex:170 1 0;background:var(--blue);color:#fff">24 %</span><span style="flex:190 1 0;background:var(--yel);color:#1b1f24">26 %</span><span style="flex:285 1 0;background:var(--acc);color:#1b1f24">40 %</span><span style="flex:75 1 0;background:#8b95a3;color:#1b1f24">10 %</span></div>
+<ul class="parts">
+<li><b><i style="background:var(--blue)"></i>Plénières scientifiques</b><span class="n">24 % · 2 h 50</span><span>Les deux keynotes et le panel.</span></li>
+<li><b><i style="background:var(--yel)"></i>Ateliers et retours en commun</b><span class="n">26 % · 3 h 10</span><span>La réflexion sur de grandes thématiques, la présentation de ses résultats et l'atelier du jour 2.</span></li>
+<li><b><i style="background:var(--acc)"></i>Place aux membres du RSN</b><span class="n">40 % · 4 h 45</span><span>Présentations éclair, affiches et démos, et prix de la relève ; projets des membres réguliers ; cocktail du réseau.</span></li>
+<li><b><i style="background:#8b95a3"></i>Ouvertures et clôtures</b><span class="n">10 % · 1 h 15</span><span>Allocution, mots d'ouverture et de clôture, mini-clôture.</span></li>
+</ul>
 </div>
 </section>
 
@@ -204,7 +224,7 @@ main a[href^="#"]:not(.com)::after{content:" ↓";font-size:.85em}
 <script>
 {
 const links=[...document.querySelectorAll(".toc a")];
-const ids=["theme","fil-rouge","horaire","comite"];
+const ids=["theme","fil-rouge","horaire","temps","comite"];
 const mark=()=>{let cur="top";for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=innerHeight*0.3)cur=id}
 links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+cur))};
 let tick=false;addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(()=>{mark();tick=false})}},{passive:true});mark();
