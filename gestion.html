@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gestion des commentaires · Canevas des Journées 2027</title>
+<style>
+:root{--navy:#003469;--blue:#0061AF;--rule:#dfe3e8;--mut:#5a6270;--ink:#1b1f24}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "TT Commons Pro","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#f6f8fa}
+header{background:var(--navy);color:#fff;padding:20px max(5vw,16px)}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;color:#dbe9f7;font-size:14px}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+input[type=password],input[type=search]{font:inherit;padding:9px 11px;border:1px solid #c9cfd6;border-radius:8px;width:min(100%,360px)}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;background:var(--navy);color:#fff}
+button.ghost{background:#fff;color:var(--navy);border:1px solid #c9cfd6}
+button.del{background:#fff;color:#b9443e;border:1px solid #e3b5b1;padding:5px 10px;font-size:14px}
+button:focus-visible,input:focus-visible{outline:3px solid #FFCC4E;outline-offset:2px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{margin-top:10px;font-size:14px;color:var(--mut)}.msg.err{color:#b9443e}
+.grp{margin:22px 0 6px;font-size:17px;color:var(--navy)}
+.c{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:12px 14px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:6px 14px}
+.meta{font-size:13px;color:var(--mut)}.meta b{color:var(--navy);font-size:14px;margin-right:6px}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;grid-column:1}
+.c .del{grid-row:1/3;grid-column:2;align-self:start}
+.stats{font-size:15px;color:var(--mut)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Gestion des commentaires</h1><p>Canevas des Journées 2027 · <a href="/" style="color:#fff">voir la page</a></p></header>
+<main>
+<form class="card" id="login">
+<label for="pw">Mot de passe de gestion</label>
+<div class="bar"><input type="password" id="pw" autocomplete="current-password" required><button type="submit">Ouvrir</button></div>
+<div class="msg" id="loginMsg" role="status"></div>
+</form>
+
+<section id="app" hidden>
+<div class="card bar">
+<span class="stats" id="stats"></span>
+<span style="flex:1"></span>
+<input type="search" id="q" placeholder="Rechercher…" aria-label="Rechercher dans les commentaires">
+<button type="button" class="ghost" id="reload">Actualiser</button>
+<button type="button" id="csv">Télécharger (Excel)</button>
+<button type="button" class="ghost" id="logout">Se déconnecter</button>
+</div>
+<div class="msg" id="msg" role="status"></div>
+<div id="list"></div>
+</section>
+</main>
+<script>
+(() => {
+const KEY = 'cm-admin';
+const $ = id => document.getElementById(id);
+let pw = sessionStorage.getItem(KEY) || '';
+let all = [];
+
+const fmt = iso => new Date(iso).toLocaleString('fr-CA', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+async function api(method, query = '') {
+  const r = await fetch('/api/admin' + query, { method, headers: { 'x-admin-password': pw }, cache: 'no-store' });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(data.error || 'Erreur ' + r.status); e.status = r.status; throw e; }
+  return data;
+}
+
+async function load() {
+  $('msg').textContent = 'Chargement…'; $('msg').className = 'msg';
+  try {
+    const data = await api('GET');
+    all = data.comments || [];
+    $('login').hidden = true; $('app').hidden = false;
+    $('msg').textContent = '';
+    render();
+  } catch (e) {
+    if (e.status === 401 || e.status === 503) {
+      sessionStorage.removeItem(KEY); pw = '';
+      $('app').hidden = true; $('login').hidden = false;
+      $('loginMsg').textContent = e.message; $('loginMsg').className = 'msg err';
+    } else { $('msg').textContent = e.message; $('msg').className = 'msg err'; }
+  }
+}
+
+function render() {
+  const q = $('q').value.trim().toLowerCase();
+  const items = all.filter(c => !q || [c.name, c.text, c.label].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const n = all.length, people = new Set(all.map(c => (c.name || '').toLowerCase()).filter(Boolean)).size;
+  $('stats').textContent = `${n} commentaire${n > 1 ? 's' : ''} · ${people} personne${people > 1 ? 's' : ''} nommée${people > 1 ? 's' : ''}` + (q ? ` · ${items.length} affiché${items.length > 1 ? 's' : ''}` : '');
+  const groups = new Map();
+  for (const c of items) { const k = c.label || c.target; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(c); }
+  const list = $('list'); list.replaceChildren();
+  if (!items.length) list.append(el('p', 'msg', n ? 'Aucun résultat.' : 'Aucun commentaire pour l’instant.'));
+  for (const [label, cs] of groups) {
+    list.append(el('h2', 'grp', label));
+    for (const c of cs) {
+      const box = el('div', 'c');
+      const meta = el('div', 'meta'); meta.append(el('b', null, c.name || 'Anonyme'), fmt(c.date));
+      const del = el('button', 'del', 'Supprimer'); del.type = 'button';
+      del.addEventListener('click', () => remove(c, del));
+      box.append(meta, del, el('div', 'txt', c.text));
+      list.append(box);
+    }
+  }
+}
+
+async function remove(c, btn) {
+  const preview = c.text.length > 120 ? c.text.slice(0, 120) + '…' : c.text;
+  if (!confirm(`Supprimer définitivement ce commentaire de ${c.name || 'Anonyme'}?\n\n« ${preview} »`)) return;
+  btn.disabled = true;
+  try {
+    await api('DELETE', '?id=' + encodeURIComponent(c.id));
+    all = all.filter(x => x.id !== c.id);
+    render();
+    $('msg').textContent = 'Commentaire supprimé.'; $('msg').className = 'msg';
+  } catch (e) { btn.disabled = false; $('msg').textContent = e.message; $('msg').className = 'msg err'; }
+}
+
+function csv() {
+  const cell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const rows = [['Date', 'Section', 'Nom', 'Commentaire']]
+    .concat([...all].sort((a, b) => a.date.localeCompare(b.date)).map(c => [fmt(c.date), c.label || c.target, c.name || 'Anonyme', c.text]));
+  const text = '﻿' + rows.map(r => r.map(cell).join(';')).join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'commentaires-canevas-js2027-' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+$('login').addEventListener('submit', e => { e.preventDefault(); pw = $('pw').value; sessionStorage.setItem(KEY, pw); $('loginMsg').textContent = ''; load(); });
+$('reload').addEventListener('click', load);
+$('csv').addEventListener('click', csv);
+$('q').addEventListener('input', render);
+$('logout').addEventListener('click', () => { sessionStorage.removeItem(KEY); pw = ''; all = []; $('list').replaceChildren(); $('app').hidden = true; $('login').hidden = false; $('pw').value = ''; });
+if (pw) load(); else $('pw').focus();
+})();
+</script>
+</body>
+</html>

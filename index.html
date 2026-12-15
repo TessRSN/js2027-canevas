@@ -19,12 +19,8 @@ a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}a:hov
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script type="application/json" class="js-hypothesis-config">{"openSidebar": false, "showHighlights": "always"}</script>
-<script src="https://hypothes.is/embed.js" async></script>
 </head>
 <body>
-<div class="hyp-note"><b>Pour commenter :</b> créez un compte gratuit sur <a href="https://hypothes.is/signup" target="_blank" rel="noopener">hypothes.is</a>, cliquez sur le lien d'invitation du groupe reçu par courriel, puis surlignez une phrase de cette page et choisissez « Annotate ». Vérifiez en haut de la barre latérale, à droite, que le groupe du comité est bien sélectionné, et non « Public ».</div>
-<style>.hyp-note{background:#fff6dc;border-bottom:2px solid #FFCC4E;padding:10px max(5vw,16px);font-size:14.5px;color:#1b1f24}.hyp-note a{color:#0061AF}</style>
 
 
 <style>
@@ -430,5 +426,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 addEventListener('scroll',()=>{if(!pop.hidden&&!noHover.matches&&cur&&!cur.matches(':hover')&&!pop.matches(':hover'))close()},{passive:true});
 }
 </script>
+<script src="commentaires.js" defer></script>
 </body>
 </html>
