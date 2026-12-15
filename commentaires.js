@@ -322,6 +322,6 @@
   scan();
   refreshCounts();
   fetchComments();
-  setInterval(() => { if (document.visibilityState === 'visible') fetchComments(); }, 30000);
+  setInterval(() => { if (document.visibilityState === 'visible') fetchComments(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') fetchComments(); });
 })();

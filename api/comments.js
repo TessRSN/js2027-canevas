@@ -24,7 +24,7 @@ export async function GET(request) {
     const { data } = await load();
     return json({ comments: data.comments }, 200, {
       ...cors(request),
-      'cache-control': 'public, max-age=0, s-maxage=5, stale-while-revalidate=30',
+      'cache-control': 'public, max-age=0, s-maxage=20, stale-while-revalidate=40',
     });
   } catch (e) {
     console.error(e);
