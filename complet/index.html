@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canevas des Journées 2027 · version complète</title>
+<meta name="claude:search" content="Canevas de travail du programme des Journées scientifiques du RSN 2027 sur deux jours, de 9 h à 16 h 30. Il montre l'horaire heure par heure, le schéma des blocs en relais du jour 1 où les tables de la recherche et du terrain se mélangent, le fil rouge des deux jours, les thèmes de tables jumelés et une section qui explique chaque format utilisé. Aux couleurs du Réseau santé numérique, en bleu marine, bleu et vert, et une texture d'hexagones.">
+<style>
+:root{color-scheme:light;--navy:#003469;--blue:#0061AF;--acc:#00A759;--fil:light-dark(#b9443e,#f08a80);--fildot:light-dark(#e07a6f,#f08a80);--acct:var(--head);--gsoft:light-dark(#e3f5eb,#0f2a1d);--ysoft:light-dark(#fff6dc,#2a2610);--yel:#FFCC4E;--grn:#00A759;--bg:light-dark(#fff,#0a1626);--ink:light-dark(#1b1f24,#e9eef5);--head:light-dark(#003469,#9cc4ef);--mut:light-dark(#5a6270,#a3afbf);--rule:light-dark(#dfe3e8,#22324a);--a:light-dark(#003469,#9cc4ef);--b:#00A759;--soft:light-dark(#fff6dc,#2a2610)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "TT Commons Pro","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px);border-top:1px solid var(--rule)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2{font-weight:700;line-height:1.05;margin:0 0 .4em;color:var(--head)}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:19px;margin:0 0 .3em;color:var(--head)}
+p{max-width:none}.mut{color:var(--mut)}.small{font-size:14px}
+a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}a:hover{color:var(--acct)}:target{scroll-margin-top:72px}.gl div:target{outline:3px solid var(--yel);outline-offset:6px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<style>
+.hero{background:linear-gradient(90deg,var(--navy) 45%,rgba(0,52,105,.6) 70%,rgba(0,52,105,0)),url(../hex-white.webp) right -40px center/720px auto no-repeat,var(--navy);color:#fff;padding:clamp(28px,4.5vw,60px) max(5vw,16px)}
+.hero .ov{color:#FFCC4E;font-weight:700;margin:0 0 8px;font-size:15px}
+.hero h1{color:#fff}
+.hero p{color:#fff;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 36px;margin:22px 0 0;padding:0;list-style:none}
+.facts b{display:block;font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.1;color:#fff}
+.facts span{font-size:14px;color:#dbe9f7}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px 40px}
+.day h3{font-size:22px;color:#fff;padding:10px 14px;margin-bottom:0}
+.d1 h3{background:var(--navy)}.d2 h3{background:var(--blue)}
+.row{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:4px 14px;padding:10px 0 10px 12px;border-bottom:1px solid var(--rule);border-left:6px solid transparent}
+.row .t{font-weight:700;font-variant-numeric:tabular-nums;color:var(--head)}
+.row .t small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.row b{display:block;font-size:16.5px}
+.row p{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.pl{border-left-color:var(--blue)}.tb{border-left-color:var(--yel)}.rz{border-left-color:var(--rule)}.ex{border-left-color:var(--acc);background:var(--gsoft)}
+.opt{opacity:.8}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:14px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+</style>
+<style>
+</style>
+<header class="hero" id="top">
+<div class="in">
+<div class="brand"><img src="../rsn-logo-tout-blanc.png" alt="RSN, Réseau santé numérique"><span>Journées scientifiques 2027 · version de travail du 14 décembre 2026</span></div>
+<p class="ov">30 et 31 mars 2027 · Université Laval</p>
+<h1>Canevas des Journées 2027</h1>
+<p>Deux jours pour une seule question : comment faire en sorte que les avancées en santé numérique profitent à toutes et à tous? Le jour 1 part de la personne et de ce qui est en jeu. Le jour 2 passe à la population et à ce qu'on peut faire ensemble.</p>
+<ul class="facts">
+<li><b>9 h – 16 h 30</b><span>contenu, les deux jours</span></li>
+<li><b>200 – 250</b><span>personnes visées</span></li>
+<li><b>24 tables</b><span>de 10 personnes au grand salon, 240 places à confirmer</span></li>
+</ul>
+</div>
+</header>
+<style>
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,44px)}
+.brand img{height:54px;width:auto;display:block}
+.brand span{font-size:14px;color:#dbe9f7}
+.toc{padding:20px max(5vw,16px) 0;display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline}
+.toc b{font-size:13px;color:var(--mut);font-weight:400;width:100%}
+.toc a{text-decoration:none;color:var(--head);font-size:15px;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+.toc a:hover{text-decoration:underline}
+.toc a.on{font-weight:700;color:light-dark(#d29b00,#FFCC4E)}
+.toc .sub{font-size:14px;color:var(--mut)}
+.up{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px}
+@media(min-width:1100px){
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr)}
+.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;display:block;padding:40px 8px 24px 28px}
+.toc b{display:block;padding-bottom:6px}
+.toc a{display:block;min-height:0;padding:6px 0}
+.toc .sub{padding-left:16px}
+.wrap .band{padding-left:clamp(16px,3vw,48px)}
+.up{display:none}
+}
+</style>
+<style>
+.com{display:inline-block;font-size:12.5px;font-weight:700;line-height:1.3;padding:2px 8px;border-radius:999px;background:light-dark(#f4ecd8,#2b2412);color:light-dark(#624E11,#e6cf8f);border:1px solid light-dark(#d9c79a,#5a4a22);text-decoration:none;vertical-align:1px;white-space:nowrap}
+a.com:hover{color:light-dark(#3d300a,#fff);border-color:currentColor}
+.row p .com{margin-left:2px}
+.row p b.grp{display:inline;color:var(--ink);font-size:inherit}
+.lien{display:block;margin-top:4px;font-size:13px;color:var(--fil);font-style:italic}
+.comband{background:light-dark(#fbf7ec,#17140c)}
+.comband h2{color:light-dark(#624E11,#e6cf8f)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 44px}
+.qs>div{border-top:2px solid light-dark(#d9c79a,#5a4a22);padding:14px 0 6px}
+.qs h3{color:light-dark(#624E11,#e6cf8f)}
+.qs ul{margin:6px 0 0;padding-left:18px;font-size:15px}.qs li{margin-bottom:6px}
+.qs>div:target{outline:3px solid light-dark(#d9c79a,#8a7440);outline-offset:6px}
+main a[data-tip]{cursor:help;text-decoration:none;background:light-dark(#fff1c2,#3b3112);border-bottom:2px solid var(--yel);padding:0 2px;border-radius:2px;color:inherit}
+main a[data-tip]:hover,main a[data-tip]:focus-visible{background:var(--yel);color:#1b1f24}
+main a[href^="#"]:not([data-tip]):not(.com),main a[href^="http"]{color:light-dark(#0061AF,#8cc2f5);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+main a[href^="#"]:not([data-tip]):not(.com)::after{content:" ↓";font-size:.85em}
+main a[href^="http"]::after{content:" ↗";font-size:.85em}
+.lk-tip{background:light-dark(#fff1c2,#3b3112);border-bottom:2px solid var(--yel);padding:0 2px}.lk-nav{color:light-dark(#0061AF,#8cc2f5);text-decoration:underline}
+.pop{position:absolute;z-index:50;width:max-content;max-width:min(360px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-top:4px solid var(--yel);box-shadow:0 10px 28px rgba(0,0,0,.2);padding:12px 14px;font-size:14.5px;line-height:1.5;border-radius:4px}
+.pop strong{display:block;color:var(--head);margin-bottom:4px;font-size:15px}
+.pop a{display:inline-block;margin-top:8px;font-weight:700;color:var(--head);text-decoration:none}
+.pop a:hover{text-decoration:underline}
+</style>
+<div class="wrap">
+<nav class="toc" id="toc" aria-label="Sommaire">
+<b>Sommaire</b>
+<a href="#top">Haut de page</a>
+<a href="#programme">Programme</a>
+<a class="sub" href="#theme">Le thème</a>
+<a class="sub" href="#fil-rouge">Le fil rouge</a>
+<a class="sub" href="#horaire">Horaire des deux jours</a>
+<a href="#relais">Blocs en relais</a>
+<a href="#themes">Six thèmes jumelés</a>
+<a href="#fonctionnement">Comment ça fonctionne</a>
+<a href="#comite">Questions pour le comité</a>
+<a href="#besoins">Ce que ça demande</a>
+<a class="sub" href="#interne">À régler à l'interne</a>
+</nav>
+<main>
+<section class="band" id="programme" style="border-top:0">
+<div class="in">
+<style>
+.fil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0 0 30px;padding:0;list-style:none}
+@media(max-width:900px){.fil{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.fil{grid-template-columns:minmax(0,1fr)}}
+.fil li{padding:12px 14px 14px;border-top:6px solid var(--navy);border-right:1px solid var(--rule)}
+.fil li.j2{border-top-color:var(--blue)}
+.fil small{display:block;color:var(--mut);font-size:13px}
+.fil b{display:block;color:var(--fil);font-size:17px;line-height:1.2;margin:4px 0}
+.fil span{font-size:14px}
+.fr,.vt{display:inline-block;font-size:13px;font-weight:700;color:var(--fil);margin-bottom:2px}
+.fr::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--fildot);margin-right:6px;vertical-align:1px}.vt{color:var(--mut);font-weight:400}
+</style>
+<style>
+.theme-t{font-size:clamp(20px,2.2vw,26px);line-height:1.25;color:var(--head);margin:0 0 12px}
+.theme-d{margin:0 0 8px;padding:4px 0 4px 20px;border-left:5px solid var(--yel);font-size:18px;line-height:1.6}
+.theme-d strong{color:var(--head)}
+.theme-s{color:var(--mut);font-size:14px;margin:0 0 34px}
+</style>
+<h2 id="theme">Le thème</h2>
+<p class="theme-t"><b>Une santé numérique responsable et durable</b> : faire de l'innovation un progrès collectif</p>
+<p class="theme-d"><strong>De la santé individuelle à la santé des populations</strong>, le numérique ouvre de nouvelles perspectives pour <strong>promouvoir la santé, prévenir la maladie, améliorer les soins et accompagner les personnes</strong> tout au long de leur parcours de santé. Comment faire en sorte que ces avancées <strong>profitent à toutes et à tous</strong>, dans des milieux de vie et de soins aux <strong>réalités diverses</strong>? Les Journées scientifiques 2027 du RSN invitent à <strong>croiser les regards</strong> issus de la <strong>recherche</strong>, l'expertise des <strong>milieux de pratique</strong> et les <strong>savoirs expérientiels</strong> des personnes, de leurs proches et des équipes de soins. Ces échanges permettront d'explorer les voies d'une transformation numérique <strong>équitable, accessible et durable</strong>.</p>
+<p class="theme-s">Description adoptée par le comité scientifique le 10 décembre 2026.</p>
+<h2 id="fil-rouge">Le fil rouge</h2>
+<p>Chaque moment clé répond à une étape de la question, et s'appuie sur ce qui précède : dans l'horaire, la mention « ↳ s'appuie sur » montre ces liens. Les vitrines (présentations éclair, affiches et démos, projets du RSN) sont classées selon les six thèmes des tables, pour qu'on voie à quoi elles se rattachent.</p>
+<ol class="fil">
+<li><small>Jour 1 · keynote</small><b>Où en est-on?</b><span>Les promesses et les limites de la santé numérique, pour les personnes et pour le système.</span></li>
+<li><small>Jour 1 · blocs en relais</small><b>Qui a besoin de quoi?</b><span>Les questions de la recherche rencontrent les besoins du terrain, sur six thèmes.</span></li>
+<li><small>Jour 1 · mise en commun</small><b>Qu'a-t-on appris ensemble?</b><span>Ce qui a changé entre les questions de départ et les pistes.</span></li>
+<li class="j2"><small>Jour 2 · keynote</small><b>Qu'est-ce qui nous inspire?</b><span>De nouvelles perspectives, et ce qu'elles inspirent pour ici.</span></li>
+<li class="j2"><small>Jour 2 · panel et atelier</small><b>Que peut-on faire ensemble?</b><span>Des exemples venus d'ailleurs, en prévention et promotion de la santé, puis ce qu'on aimerait voir avancer ici.</span></li>
+<li class="j2"><small>Jour 2 · mini-clôture</small><b>Qu'est-ce qu'on lance?</b><span>Ce que le RSN retient des deux jours, et ce qu'il va en faire.</span></li>
+</ol>
+<div class="days" id="horaire">
+<div class="day d1">
+<h3>Jour 1 · Mardi 30 mars · Explorer ensemble</h3>
+<div class="row rz"><div class="t">8 h 30</div><div><b>Accueil et café</b><p>Avant le programme. Remise des <a href="#g-tables" data-tip="cocarde">cocardes</a> et de la carte de table du bloc 1.</p></div></div>
+<div class="row pl"><div class="t">9 h 00<small>20 min</small></div><div><b>Ouverture et allocution</b><p>Reconnaissance territoriale, selon la formule de l'Université Laval. Mot du RSN : déroulement et <a href="#fil-rouge">fil rouge</a> des deux jours. Puis 15 min d'allocution d'une personne invitée d'honneur, sans questions. <a class="com" href="#q-invites">Comité · personne à inviter</a></p></div></div>
+<div class="row pl"><div class="t">9 h 20<small>60 min</small></div><div><span class="fr">Fil rouge · Où en est-on?</span><b>Keynote d'ouverture</b><p>30 min de présentation, qui se termine sur une question ouverte. Puis 8 min de <a href="#g-124" data-tip="124-j1">1-2-4</a> : chaque groupe de quatre formule une question et l'envoie par code QR. Puis 22 min d'échange à partir des questions qui reviennent le plus. Personne du Québec, francophone. <a class="com" href="#q-invites">Comité · nom à proposer</a></p></div></div>
+<div class="row rz"><div class="t">10 h 20<small>30 min</small></div><div><b>Pause réseautage</b><p>Café. Le <a href="#g-braindate" data-tip="braindate-j1">mur Braindate</a> s'ouvre.</p></div></div>
+<div class="row tb"><div class="t">10 h 50<small>45 min</small></div><div><span class="fr">Fil rouge · Qui a besoin de quoi?</span><b>Bloc 1 · Tables par groupe</b><p><b class="grp">Groupe A · Méthodes et décision</b> : méthodologie, IA et données, génie, industrie, décision et gestion de la transformation numérique.<br><b class="grp">Groupe B · Terrain et expérience</b> : sciences sociales, santé des populations, milieux cliniques, partenaires citoyens.<br>Chaque groupe de son côté, sur un des six thèmes. <a href="#relais" data-tip="bloc1">Chaque table écrit des questions pour l'autre groupe</a>. <a class="com" href="#q-themes">Comité · thèmes à préciser</a></p></div></div>
+<div class="row tb"><div class="t">11 h 35<small>10 min</small></div><div><b>Brassage</b><p><a href="#relais" data-tip="brassage">Chaque table se coupe en deux</a> et rejoint une moitié de table de l'autre groupe, sur le même thème.</p></div></div>
+<div class="row tb"><div class="t">11 h 45<small>45 min</small></div><div><span class="fr">Fil rouge · Qui a besoin de quoi?</span><b>Bloc 2 · Tables mixtes</b><p><a href="#relais" data-tip="bloc2">Les questions changent de camp</a> : chaque table mixte, moitié méthodes et décision, moitié terrain et expérience, répond ensemble aux questions écrites par les deux groupes.</p><span class="lien">↳ s'appuie sur les questions écrites au bloc 1</span></div></div>
+<div class="row rz"><div class="t">12 h 30<small>1 h 15</small></div><div><b>Dîner</b><p><a href="#g-diners" data-tip="diner-j1">Les tables mixtes restent ensemble</a>. Braindate en fin de repas.</p></div></div>
+<div class="row pl"><div class="t">13 h 45<small>30 min</small></div><div><span class="fr">Fil rouge · Qu'a-t-on appris ensemble?</span><b>Mise en commun : ce qui a changé</b><p><a href="#relais" data-tip="commun">Par thème</a> : les tables d'un même thème se parlent, puis un duo volontaire par thème présente à la salle.</p><span class="lien">↳ s'appuie sur les questions et les réponses affichées au mur</span></div></div>
+<div class="row pl"><div class="t">14 h 15<small>30 min</small></div><div><span class="vt">Vitrine, classée par thème</span><b>Présentations éclair de la relève</b><p>3 min, une diapo et <a href="#g-eclair" data-tip="eclair">une question pour la salle</a>, à laquelle on répond à l'affiche ou à la démo. Présentations reçues par appel. <a class="com" href="#q-appels">Comité · mode de sélection</a></p></div></div>
+<div class="row ex"><div class="t">14 h 45<small>1 h 30</small></div><div><span class="vt">Vitrine, classée par thème</span><b>Affiches et démos, en deux vagues</b><p>Café servi. Chaque personne présente pendant une <a href="#g-affiches" data-tip="affiches">vague</a> et visite pendant l'autre. Affiches et démos reçues par appel. Passage du jury.</p></div></div>
+<div class="row pl"><div class="t">16 h 15<small>15 min</small></div><div><b>Mot de clôture du jour 1</b><p>Ce que le mur dit déjà, thème par thème.</p><span class="lien">↳ s'appuie sur le mur du jour 1</span></div></div>
+<div class="row rz opt"><div class="t">16 h 30</div><div><b>Cocktail : trouver sa place dans le réseau</b><p>Facultatif, jusqu'à 18 h. <a href="#g-cocktail" data-tip="cocktail">Un panneau par chantier du RSN</a>, plus le comité étudiant, le comité citoyen et les appels en cours : on s'informe et on s'inscrit.</p></div></div>
+</div>
+
+<div class="day d2">
+<h3>Jour 2 · Mercredi 31 mars · Construire ensemble</h3>
+<div class="row rz"><div class="t">8 h 30</div><div><b>Café d'accueil</b><p>Arrivée libre devant le mur du jour 1.</p></div></div>
+<div class="row pl"><div class="t">9 h 00<small>10 min</small></div><div><b>Ouverture du jour 2</b><p>Rappel du fil rouge et de ce que le mur dit depuis hier.</p><span class="lien">↳ s'appuie sur le mur du jour 1</span></div></div>
+<div class="row pl"><div class="t">9 h 10<small>60 min</small></div><div><span class="fr">Fil rouge · Qu'est-ce qui nous inspire?</span><b>Keynote inspirant</b><p>Nouvelles perspectives et innovations en cours. 40 min de présentation, puis un <a href="#g-124" data-tip="124-j2">1-2-4-All</a> sur « Qu'est-ce que ça m'inspire pour ici? ». Les idées vont sur des post-its, au deuxième mur. <a class="com" href="#q-invites">Comité · nom à proposer</a></p></div></div>
+<div class="row rz"><div class="t">10 h 10<small>30 min</small></div><div><b>Pause réseautage</b><p>Questions libres à la personne conférencière. On lit les post-its « Ce qui m'inspire ». Nouvelles colonnes au <a href="#g-braindate" data-tip="braindate-j2">mur Braindate</a>.</p><span class="lien">↳ s'appuie sur les post-its du keynote</span></div></div>
+<div class="row pl"><div class="t">10 h 40<small>50 min</small></div><div><span class="fr">Fil rouge · Que peut-on faire ensemble?</span><b><a href="#g-panel" data-tip="panel">Panel : inspiration d'ailleurs</a>, en prévention et promotion de la santé</b><p>Trois personnes venues du reste du Canada ou de l'international discutent entre elles, avec la personne du keynote. Questions de la salle par code QR. <a class="com" href="#q-invites">Comité · panélistes à proposer</a></p><span class="lien">↳ s'appuie sur le keynote du matin</span></div></div>
+<div class="row tb"><div class="t">11 h 30<small>35 min</small></div><div><span class="fr">Fil rouge · Que peut-on faire ensemble?</span><b>Atelier en tables</b><p>Une seule question, en tables mixtes : « <a href="#g-atelier" data-tip="atelier-j2">Qu'est-ce qu'on aimerait voir avancer, et qu'est-ce qui aiderait?</a> ». À la fin, chaque table envoie ses une ou deux idées principales par code QR.</p><span class="lien">↳ s'appuie sur ce qu'on a entendu hier et ce matin</span></div></div>
+<div class="row pl"><div class="t">12 h 05<small>25 min</small></div><div><span class="fr">Fil rouge · Que peut-on faire ensemble?</span><b>Mise en commun en salle</b><p><a href="#g-atelier" data-tip="commun-j2">Une conversation</a> à partir des idées affichées à l'écran : quelques tables en disent plus au micro, et les panélistes réagissent.</p><span class="lien">↳ s'appuie sur les idées envoyées par les tables</span></div></div>
+<div class="row rz"><div class="t">12 h 30<small>1 h 15</small></div><div><b>Dîner et Braindate</b><p><a href="#g-diners" data-tip="diner-j2">Les tables restent ensemble</a>, avec une consigne : faire parler la personne de la relève sur son projet.</p></div></div>
+<div class="row pl"><div class="t">13 h 45<small>60 min</small></div><div><span class="vt">Vitrine, classée par thème</span><b>Projets des membres réguliers du RSN</b><p>Des chercheuses et chercheurs membres présentent en plénière des projets reçus par appel. Questions par code QR.</p></div></div>
+<div class="row rz"><div class="t">14 h 45<small>30 min</small></div><div><b>Pause réseautage</b></div></div>
+<div class="row pl"><div class="t">15 h 15<small>15 min</small></div><div><b>Prix de la relève</b><p>Affiches et démos présentées par la relève.</p><span class="lien">↳ s'appuie sur les affiches et démos du jour 1</span></div></div>
+<div class="row pl"><div class="t">15 h 30<small>30 min</small></div><div><span class="fr">Fil rouge · Qu'est-ce qu'on lance?</span><b>Mini-clôture</b><p><a href="#g-cloture" data-tip="mini-cloture">La codirection dit ce qu'elle retient des deux jours</a>, ce que le RSN va en faire, puis le mot de la fin.</p><span class="lien">↳ s'appuie sur le mur du jour 1 et les idées de l'atelier</span></div></div>
+<div class="row rz"><div class="t">16 h 00</div><div><b>Fin en douceur</b><p>Café et échanges libres, jusqu'à 16 h 30.</p></div></div>
+</div>
+</div>
+<div class="key"><span><i style="background:var(--blue)"></i>Plénière</span><span><i style="background:var(--yel)"></i>Ateliers et travail en tables</span><span><i style="background:var(--acc)"></i>Exposition ou stations</span><span><i style="background:var(--rule)"></i>Pause et réseautage</span><span><span class="com">Comité · …</span> réflexion attendue du comité scientifique</span></div>
+<p class="mut small"><span class="lk-tip">Surligné en jaune</span> : passer la souris dessus (ou toucher, sur téléphone) explique ce qui se passe à ce moment-là. <span class="lk-nav">En bleu ↓</span> : lien vers une autre section de la page.</p>
+</div>
+</section>
+
+<style>
+.mech{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.mech .scroll{max-width:900px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 36px}
+@media(max-width:800px){.mech{grid-template-columns:minmax(0,1fr)}}
+svg text{font-family:"TT Commons Pro","Helvetica Neue",Helvetica,Arial,sans-serif}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.steps b{display:block}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px 32px;margin:8px 0 32px}.demarche{font-size:22px;margin-bottom:10px}.groups:target{outline:3px solid var(--yel);outline-offset:8px}
+.g{border-top:5px solid var(--navy);padding-top:10px}.g.b{border-top-color:var(--acc)}.g.c{border-top-color:var(--yel)}
+.g ul{margin:6px 0 0;padding-left:18px}
+</style>
+<section class="band">
+<div class="in">
+<h2 id="relais">Les blocs en relais du jour 1</h2>
+<p>Le principe : au bloc 1, chaque groupe écrit des questions pour l'autre ; au bloc 2, on mélange les gens et les questions changent de camp. Le thème et sa question de départ ne servent qu'à lancer la discussion : le but n'est pas d'arriver au bloc 2 avec quelque chose de déjà tout fait, mais avec de bonnes questions auxquelles l'autre groupe pourra répondre avec soi. Le schéma montre un thème ; il se répète pour chaque thème. Avec 24 tables de 10 personnes, soit 240 places, chaque thème a deux tables A et deux tables B. Seule règle pour le brassage : autant de tables A que de tables B dans un même thème.</p>
+<p>L'équipe attribue d'avance chaque personne à un groupe, à un thème et à une table, selon son domaine d'expertise et les informations demandées à l'inscription (profil, méthodes, thèmes d'intérêt). On ne choisit donc pas librement son thème, ce qui évite qu'un thème déborde. S'il y a plus de monde que prévu, on ajoute un septième thème jumelé.</p>
+<div class="groups" id="g-groupes">
+<div class="g"><h3>Groupe A · Méthodes et décision</h3><ul><li>Chercheuses et chercheurs en méthodologie, IA, données</li><li>Relève en méthodologie et en génie</li><li>Industrie</li><li>Décisionnaires et gestionnaires de la transformation numérique</li></ul></div>
+<div class="g b"><h3>Groupe B · Terrain et expérience</h3><ul><li>Citoyennes et citoyens partenaires</li><li>Chercheuses et chercheurs en sciences sociales et en santé des populations</li><li>Personnel clinique, gestionnaires du réseau, professionnel·les de recherche</li><li>Relève clinique ; industrie et décisionnaires selon leurs intérêts</li></ul></div>
+<div class="g c"><h3>Ce qu'il faut pour chaque table</h3><ul><li>8 à 10 personnes, attribuées d'avance</li><li>Une personne qui modère et une personne qui prend des notes</li><li>Un thème, une situation concrète et une question de départ rédigées d'avance</li><li>Des post-its de deux couleurs, « avant » et « après »</li></ul></div>
+</div>
+<h3 class="demarche">La démarche</h3>
+<div class="mech">
+<div class="scroll"><svg id="relay" viewBox="0 0 900 390" style="width:100%;min-width:560px;height:auto" role="img" aria-label="Schéma : une table du groupe A et une table du groupe B se coupent chacune en deux; deux tables mixtes se forment et répondent aux questions des deux groupes; les post-its de questions du bloc 1 vont au mur pendant le brassage, les post-its de réponses du bloc 2 les rejoignent au dîner, puis tout sert à la mise en commun.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>
+<text x="150" y="22" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">Bloc 1 · 45 min</text>
+<text x="470" y="22" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">Bloc 2 · 45 min</text>
+<text x="770" y="22" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">Après</text>
+<g stroke="var(--mut)" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M222 100 C320 100 330 100 396 108"/><path d="M222 126 C320 160 330 250 396 262"/>
+<path d="M222 270 C320 260 330 150 396 130"/><path d="M222 294 C320 294 330 288 396 284"/>
+<path d="M542 118 L688 118"/><path d="M542 276 C620 276 630 230 688 160"/>
+<path d="M770 178 L770 228"/>
+</g>
+<g id="tables"></g>
+<rect x="690" y="66" width="160" height="110" rx="4" fill="var(--yel)"/>
+<text x="770" y="94" text-anchor="middle" font-weight="700" font-size="16" fill="#003469">Le mur</text>
+<text x="770" y="117" text-anchor="middle" font-size="12.5" fill="#003469">avant : questions, bloc 1</text>
+<text x="770" y="137" text-anchor="middle" font-size="12.5" fill="#003469">après : réponses, bloc 2</text>
+<text x="770" y="157" text-anchor="middle" font-size="12.5" fill="#003469">affichées au dîner</text>
+<rect x="690" y="232" width="160" height="96" rx="4" fill="#003469"/>
+<text x="770" y="268" text-anchor="middle" font-weight="700" font-size="16" fill="#fff">Mise en commun</text>
+<text x="770" y="290" text-anchor="middle" font-size="13" fill="#fff">après le dîner, 30 min</text>
+<text x="770" y="308" text-anchor="middle" font-size="13" fill="#fff">un duo par thème</text>
+</svg></div>
+<ol class="steps">
+<li><b>Bloc 1 · 45 min · Écrire des questions pour l'autre groupe.</b> Chaque groupe travaille de son côté, à partir du thème, d'une situation concrète et d'une question de départ. Le groupe A se demande ce qu'il aimerait savoir du terrain et des personnes concernées ; le groupe B, ce qu'il aimerait demander à la recherche, aux méthodes et à la décision. La personne qui modère relance la discussion, une personne de la relève prend les notes. Dans les 5 dernières minutes, la table choisit ses meilleures questions et les écrit sur des post-its « avant », une par post-it.</li>
+<li><b>Brassage · 10 min.</b> Chaque table se coupe en deux : une moitié suit la personne qui modère, l'autre la personne aux notes, et chacune emporte ses questions. Chaque moitié rejoint une moitié de table de l'autre groupe sur le même thème ; la nouvelle table est inscrite sur la carte de table. Pendant ce temps, l'équipe ramasse les post-its « avant » et les colle au mur du thème.</li>
+<li><b>Bloc 2 · 45 min · Les questions changent de camp.</b> Chaque moitié pose ses questions à l'autre moitié, et la table y répond ensemble : environ 20 minutes sur les questions de A, 20 minutes sur celles de B. On cherche des réponses, des pistes et ce qu'on pourrait faire ensemble. Dans les 5 dernières minutes, les réponses et les pistes vont sur des post-its « après ».</li>
+<li><b>Dîner · La trace.</b> Les tables mixtes mangent ensemble. En début de repas, la personne aux notes colle les post-its « après » au mur, en face des questions auxquelles ils répondent. Le mur montre alors, thème par thème, les questions de départ et les réponses trouvées.</li>
+<li><b>Mise en commun · 30 min, après le dîner.</b> Les quatre tables d'un même thème, voisines dans la salle, se disent en 10 minutes ce qui a le plus changé entre les questions et les réponses, et choisissent un duo volontaire, idéalement une personne de chaque groupe ; personne n'a l'obligation de parler devant la salle. Chaque duo le présente en 2 minutes (environ 15 minutes pour les six thèmes), puis la salle réagit.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:#fff;background:var(--navy);padding-left:10px}td:first-child{padding-left:10px}
+td:first-child{font-weight:700;width:22%}
+.qa{border-left:4px solid var(--a);padding-left:10px}.qb{border-left:4px solid var(--b);padding-left:10px}
+</style>
+<section class="band">
+<div class="in">
+<h2 id="themes">Six thèmes jumelés</h2>
+<p><a class="com" href="#q-themes">Comité · réflexion attendue</a> Ces six thèmes sont une proposition, à préciser par le comité scientifique. Un septième peut s'ajouter si les inscriptions dépassent la capacité prévue. Chaque thème existe des deux côtés, posé autrement. La question de départ ne fait que lancer la discussion : au bloc 1, chaque table en tire ses propres questions pour l'autre groupe. Une table A et une table B du même thème se mélangent ensuite au bloc 2. Les thèmes couvrent la description adoptée, de la prévention aux soins, et les sujets demandés au sondage 2026.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Thème</th><th>Question de départ du groupe A (méthodes et décision)</th><th>Question de départ du groupe B (terrain et expérience)</th></tr></thead>
+<tbody>
+<tr><td>Mes données, qui les voit?</td><td class="qa">De quelles données a-t-on besoin, et à quelles conditions peut-on les utiliser et les croiser?</td><td class="qb">Qu'est-ce que j'accepte de partager, avec qui, et qu'est-ce que je veux en retour?</td></tr>
+<tr><td>L'IA et la place de l'humain</td><td class="qa">Où l'IA améliore-t-elle vraiment une décision, et comment le démontrer?</td><td class="qb">À quels moments veut-on absolument un humain, même si c'est moins efficace?</td></tr>
+<tr><td>Prévenir avec les objets du quotidien</td><td class="qa">Comment transformer les données d'une montre ou d'une appli en prévention fiable?</td><td class="qb">Qu'est-ce qui me ferait adopter un outil de prévention, ou l'abandonner?</td></tr>
+<tr><td>Rejoindre les personnes qu'on ne rejoint pas</td><td class="qa">Comment concevoir et évaluer avec les personnes peu connectées, en région ou en situation de handicap?</td><td class="qb">Qu'est-ce qui m'empêche aujourd'hui d'utiliser les outils numériques en santé?</td></tr>
+<tr><td>Du projet de recherche au quotidien</td><td class="qa">Qu'est-ce qui empêche nos solutions de passer à l'échelle dans le réseau?</td><td class="qb">Qu'est-ce qui fait qu'un outil reste utilisé dans un milieu de soins, ou qu'on le laisse tomber?</td></tr>
+<tr><td>Un numérique responsable et durable</td><td class="qa">Comment mesurer et réduire l'empreinte environnementale et sociale de nos outils?</td><td class="qb">Qu'est-ce qu'un usage responsable du numérique en santé pour moi et mes proches?</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mut small">Questions proposées comme point de départ ; chaque table en reçoit une, avec une situation concrète, à finaliser avec le comité et le comité citoyen. Le thème « Données, vie privée et place de l'humain » proposé par Audrey Durand se répartit entre les deux premiers thèmes.</p>
+</div>
+</section>
+
+
+
+<style>
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:4px 44px}
+.gl div{border-top:1px solid var(--rule);padding:14px 0 12px}
+.gl h3{font-size:18px}
+.gl p{margin:4px 0 0;font-size:15px}
+.gl ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.gl .q{color:var(--head);font-weight:700;font-size:14px;margin-top:8px}
+</style>
+<section class="band" id="fonctionnement">
+<div class="in">
+<h2>Comment ça fonctionne</h2>
+<p>Chaque terme souligné dans le programme mène ici. Les formats viennent de méthodes d'animation éprouvées, adaptées aux Journées.</p>
+<div class="gl">
+<div id="g-tables"><h3>Composition des tables</h3><p>Une table compte 8 à 10 personnes, attribuées d'avance par l'équipe selon leur domaine d'expertise et les informations de l'inscription, avec une règle simple : pas trop de personnes du même profil à une même table. Le cordon de couleur de la cocarde indique le profil (relève, partenaire citoyen, recherche, décision, industrie), une gommette la méthode ou le thème de prédilection. Le déroulement des tables du jour 1 est décrit dans les <a href="#relais">blocs en relais</a>.</p></div>
+<div id="g-mur"><h3>Les deux murs</h3><p>La salle a deux grands murs.</p><ul><li><b>Premier mur, jour 1 :</b> un panneau par thème, avec les questions du bloc 1 et les réponses du bloc 2 (voir les <a href="#relais">blocs en relais</a>). Tout le monde peut y ajouter un post-it aux pauses. Il reste en place pour le jour 2.</li><li><b>Deuxième mur, à partir du cocktail :</b> les panneaux des chantiers du RSN, puis, au jour 2, les post-its « Ce qui m'inspire » du keynote, qu'on lit à la pause.</li><li><b>Avant la mini-clôture :</b> l'équipe regroupe ce qui revient le plus, pour la codirection.</li></ul></div>
+<div id="g-124"><h3>1-2-4-All</h3><p>Une minute de réflexion individuelle, deux minutes en paire, quatre minutes à quatre : environ 8 minutes avec les déplacements, quelle que soit la taille du groupe. Puis le « All » : quelques idées partagées avec toute la salle. Remplace « Avez-vous des questions? » : tout le monde parle, pas seulement les voix habituelles. Au jour 1, chaque groupe de quatre en tire une question pour la personne conférencière, envoyée par le code QR posé sur la table ; il reste 22 minutes d'échange. Au jour 2, la question devient « Qu'est-ce que ça m'inspire pour ici? », et les réponses vont sur des post-its au mur. Méthode des <a href="https://www.liberatingstructures.com/1-2-4-all" target="_blank" rel="noopener">Liberating Structures</a>.</p></div>
+<div id="g-eclair"><h3>Présentations éclair et question à la salle</h3><p>3 minutes et une diapo par personne de la relève, regroupés selon les six thèmes des tables. La dernière diapo pose une question précise au public, liée au projet, par exemple « Partageriez-vous les données de votre montre pour ce projet, et à quelle condition? ». La personne nomme son affiche ou sa démo, s'il y a lieu, et la même question y est affichée. Pendant la plage qui suit, les gens y répondent sur des post-its : la personne repart avec de vraies réponses, et tout le monde a une raison d'aller la voir.</p></div>
+<div id="g-appels"><h3>Appels</h3><ul><li><b>Membres réguliers :</b> un appel pour les projets présentés en plénière au jour 2.</li><li><b>Relève :</b> un appel pour les affiches, les démos et les présentations éclair. Deux façons de choisir les présentations éclair : retenir nos affiches et démos préférées, ou demander dans l'appel qui veut aussi proposer une présentation éclair, puis faire une sélection.</li></ul></div>
+<div id="g-affiches"><h3>Affiches et démos en deux vagues</h3><p>Les personnes qui présentent sont réparties en deux groupes. Vague 1 (40 min) : le premier groupe présente, le second visite. Vague 2 (40 min) : on inverse. Les 10 minutes restantes servent au jury et à la transition. Une démo, c'est toute réalisation en santé numérique qu'on peut essayer : appareil, application, site, sondage ou répertoire en construction, avec un code QR pour la rétroaction. Le plan des affiches est classé selon les six thèmes, et les présentations éclair donnent envie d'aller les voir. Affiches et démos présentées par la relève sont admissibles aux prix.</p></div>
+<div id="g-braindate"><h3>Braindate, version mur</h3><p>Un panneau où chaque personne affiche un sujet ou un besoin (« je cherche un milieu clinique pour tester », « je peux expliquer l'accès aux données ») avec son nom. Le mur n'est pas vide à l'ouverture : à l'inscription, on demande à chaque personne un sujet sur lequel elle aimerait échanger, et l'équipe en affiche une vingtaine d'avance. Ensuite, tout le monde peut écrire à toute heure ; les personnes intéressées s'inscrivent sous un sujet et se retrouvent 20 minutes pendant une pause ou un dîner, au coin Braindate. Au jour 2, deux nouvelles colonnes : « Ce qui se fait ailleurs » et « Ce qu'on pourrait faire ensemble », ouvertes dès le cocktail. Inspiré de <a href="https://braindate.com" target="_blank" rel="noopener">Braindate</a>, une plateforme créée à Montréal par E-180, sans application à payer.</p></div>
+<div id="g-panel"><h3>Panel : inspiration d'ailleurs</h3><p>Cinquante minutes, sur la prévention et la promotion de la santé. Trois personnes invitées du reste du Canada ou de l'international, du côté décision, industrie ou partenariat citoyen, et la personne du keynote du matin. Ce n'est pas une suite de présentations : chaque personne pose son exemple en quelques minutes, puis elles discutent entre elles, avec une personne qui anime. Les 15 à 20 dernières minutes, la salle pose ses questions par code QR.</p></div>
+<div id="g-atelier"><h3>Atelier et mise en commun du jour 2</h3><p><b>Atelier, 35 minutes.</b> Une seule question, discutée librement dans les tables mixtes : « Après ce qu'on a entendu hier et ce matin, qu'est-ce qu'on aimerait voir avancer, et qu'est-ce qui aiderait? ». Pas de fiche ni d'étapes, seulement des feuilles blanches pour les notes. Dans les 5 dernières minutes, chaque table envoie ses une ou deux idées principales par code QR.</p><p><b>Mise en commun, 25 minutes.</b> Les idées s'affichent à l'écran au fur et à mesure. La personne qui anime lit ce qui ressort et invite quelques tables à en dire plus, avec un micro qui circule, sans minuteur : on prend le temps qu'il faut avec 4 ou 5 tables, comme une vraie discussion. Les panélistes, encore dans la salle, réagissent au fil de la conversation. Personne n'est obligé de parler, et toutes les idées restent visibles dans l'application.</p></div>
+<div id="g-diners"><h3>Dîners : les tables restent ensemble</h3><p>Aux deux dîners, les tables de l'atelier qui précède restent ensemble pour manger : les tables mixtes du bloc 2 au jour 1, celles de l'atelier au jour 2. Comme elles sont composées pour mélanger les profils, chaque table compte de la relève, des partenaires citoyens, de la recherche et du terrain. Au jour 2, une consigne sur la table invite à faire parler la personne de la relève sur son projet. Aux pauses, chaque personne va où elle veut.</p></div>
+<div id="g-cocktail"><h3>Cocktail : trouver sa place dans le réseau</h3><p>Le RSN compte environ 770 membres et peine à créer un sentiment d'appartenance. Plutôt qu'un accueil des nouveaux membres, le cocktail répond à une question qui vaut pour tout le monde : « Où est-ce que je peux m'impliquer? ».</p><ul><li>Cinq minutes au début pour expliquer le principe.</li><li>Un panneau par chantier du RSN, à partir des feuilles de route revues à la retraite de février, plus un panneau pour le comité étudiant, le comité citoyen et les appels en cours.</li><li>Sur chaque panneau, un code QR vers ce qui se fait déjà et une feuille où inscrire son nom pour former ou rejoindre un comité.</li><li>Des personnes du chantier sont là pour en parler si possible ; sinon, le panneau fonctionne seul.</li></ul><p>Les panneaux restent en place sur le deuxième mur de la salle pendant le jour 2. Les cordons de couleur à la cocarde servent, les deux jours, à repérer les profils : relève, partenaires citoyens, recherche, décision, industrie.</p></div>
+<div id="g-outil"><h3>Outil numérique de l'événement</h3><p>Une application existante, à choisir, pour rendre les deux jours interactifs : codes QR sur les tables pour envoyer les questions au keynote du jour 1, réactions pendant les mises en commun, questions aux projets du RSN. La personne qui anime voit les questions arriver et choisit celles qui reviennent le plus. À réfléchir pour l'ensemble des deux jours.</p></div>
+<div id="g-cloture"><h3>Mini-clôture</h3><p>Trente minutes en fin de jour 2. La codirection dit ce qu'elle retient des deux jours, à partir du mur du jour 1 et des idées envoyées pendant l'atelier, et explique ce que le RSN va en faire. Le lien avec les chantiers du RSN se fait ensuite, à l'interne : on le nomme, sans le faire faire aux tables. Puis le mot de la fin.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px 28px;margin:0 0 20px;padding:0;list-style:none}
+.need b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1.05;color:var(--acct)}
+.need span{font-size:15px}
+.open li{margin-bottom:8px}
+</style>
+<section class="band comband" id="comite">
+<div class="in">
+<h2>Questions pour le comité scientifique</h2>
+<p>Les étiquettes <span class="com">Comité · …</span> du programme renvoient ici. Le canevas est une proposition : ces questions attendent l'avis du comité.</p>
+<div class="qs">
+<div id="q-invites"><h3>Qui inviter?</h3><ul>
+<li><b>Personne invitée d'honneur</b> pour l'allocution du jour 1 (15 minutes, sans questions). Pistes déjà évoquées : la rectrice de l'Université Laval, le scientifique en chef, un ou une ministre.</li>
+<li><b>Keynote d'ouverture</b> du jour 1 : une personne du Québec, francophone, qui termine sur une question ouverte. Noms déjà dans la banque d'idées : Richard Fleet, Pascale Lehoux, Marie-Pierre Gagnon, Catherine Régis, Sasha Luccioni, Vincent Dumez, Moulay Akhloufi, Alain Vadeboncoeur, Robert Reid, Tal Arbel, Guylaine Thériault, Robert Avram, Myriam Côté, Michèle de Guise.</li>
+<li><b>Keynote inspirant</b> du jour 2, sur les nouvelles perspectives et les innovations en cours. Cette personne se joint ensuite au panel.</li>
+<li><b>Trois panélistes</b> pour le panel « Inspiration d'ailleurs », en prévention et promotion de la santé, venus du reste du Canada ou de l'international, du côté décision, industrie ou partenariat citoyen.</li>
+</ul></div>
+<div id="q-approche"><h3>Le fil rouge et l'approche</h3><ul>
+<li>Le fil rouge, une question par moment clé, vous parle-t-il?</li>
+<li>Le programme est très cocréatif. Par rapport à des journées scientifiques habituelles où chaque discipline présente sa science, qu'est-ce que vous et votre domaine y gagneriez? Qu'est-ce qui pourrait vous manquer?</li>
+<li>Les différentes perspectives scientifiques se retrouvent-elles bien dans les ateliers, où l'on mélange les profils?</li>
+<li>Le programme représente-t-il bien les projets et la relève du RSN?</li>
+</ul></div>
+<div id="q-appels"><h3>Les appels</h3><ul><li>Les projets des membres réguliers, les affiches, les démos et les présentations éclair de la relève passent par des appels. Quels critères de sélection?</li><li>Pour les présentations éclair : choisit-on nos affiches et démos préférées, ou demande-t-on dans l'appel qui veut aussi en proposer une, puis on sélectionne?</li></ul></div>
+<div id="q-themes"><h3>Les six thèmes</h3><ul>
+<li>Les six thèmes jumelés et leurs questions de départ sont une proposition. Faut-il en préciser, en remplacer ou en ajouter?</li>
+<li>Qui rédige les situations concrètes et les trois questions de départ de chaque table, avec le comité citoyen?</li>
+</ul></div>
+<div id="q-accompagnement"><h3>Accompagnement de la relève et des partenaires citoyens</h3><ul>
+<li><b>Jumelage citoyen et relève.</b> Faut-il jumeler les personnes citoyennes partenaires qui viennent pour la première fois avec une personne de la relève, qui les accompagne à leur table et explique au besoin les notions techniques? Les personnes étudiantes volontaires s'inscriraient au moment de l'inscription, comme bénévoles, en échange d'un tarif réduit ou de la gratuité.</li>
+<li><b>Mentorat.</b> Les tables mixtes aux dîners, avec la consigne de faire parler la relève, suffisent-elles? Ou faut-il aussi un mentorat sur inscription (qui veut mentorer, qui veut l'être, sur quel thème), en sachant qu'il risque de laisser de côté les personnes citoyennes partenaires?</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="in">
+<h2 id="besoins">Ce que ce canevas demande</h2>
+<ul class="need">
+<li><b>24</b><span>personnes pour modérer les tables au jour 1 (une par table) : comité, membres, mentors</span></li>
+<li><b>24</b><span>personnes qui prennent des notes, de la relève de préférence</span></li>
+<li><b>24</b><span>situations concrètes et questions de départ à rédiger, une par table</span></li>
+<li><b>6</b><span>panneaux de mur, un par thème, en deux colonnes « avant » et « après »</span></li>
+<li><b>2</b><span>couleurs de post-its, et deux ou trois personnes de l'équipe pour les coller pendant le brassage</span></li>
+<li><b>3</b><span>panélistes pour Inspiration d'ailleurs, du reste du Canada ou de l'international</span></li>
+<li><b>1</b><span>panneau par chantier pour le cocktail, avec code QR et feuille d'inscription</span></li>
+<li><b>5</b><span>couleurs de cordons, une par profil, et des gommettes par méthode ou thème</span></li>
+<li><b>1</b><span>outil numérique pour les questions et les réactions, à choisir</span></li>
+</ul>
+<h3>Salles</h3>
+<p>Le grand salon (POL-2244) fait 1 285 m² et accueille 900 personnes en réception, selon le <a href="https://www.sc.ulaval.ca/logistique-et-salles-evenementielles/salles-pour-evenements-en-presentiel" target="_blank" rel="noopener">Service des congrès</a>. La capacité en tables rondes n'y est pas publiée ; l'équipe a reçu le chiffre de 240 personnes, à confirmer. Les deux groupes du bloc 1 peuvent donc travailler dans la même salle, en deux zones. Les salles ADJ-2320 et ADJ-2326 (90 en réception chacune) sont trop petites pour la moitié des personnes participantes, mais pourraient servir aux démos ou de salle calme.</p>
+<h3 id="interne">À régler à l'interne</h3>
+<ul class="open">
+<li>Capacité du grand salon : 240 personnes en tables rondes selon ce qui a été dit, à confirmer avec le Service des congrès.</li>
+<li>Attribution des personnes aux groupes, aux thèmes et aux tables, selon leur domaine d'expertise ; ajout d'un septième thème jumelé si les inscriptions dépassent 240 places.</li>
+<li>L'outil numérique : quelle application existante, et pour quels moments des deux jours.</li>
+<li>La composition des tables : règles d'équilibre des profils, couleurs des cordons et des gommettes, question sur le sujet Braindate dans le formulaire d'inscription.</li>
+<li>Projets des membres : plénière, ou stations en deux tours de 20 minutes si l'assistance du jour 2 est plus petite.</li>
+<li>Les personnes présentes aux panneaux des chantiers pendant le cocktail.</li>
+</ul>
+</div>
+</section>
+
+</main>
+</div>
+<a class="up" href="#toc" aria-label="Retour au sommaire">↑</a>
+<footer class="foot"><div class="in"><img src="../rsn-logo-tout-blanc.png" alt="RSN"><p>Réseau santé numérique · Journées scientifiques 2027 · document de travail du comité scientifique</p></div></footer>
+<style>.foot{background:var(--navy) url(../hex-white.webp) right -30px center/420px auto no-repeat;padding:28px max(5vw,16px);color:#fff}.foot img{height:40px}.foot p{margin:10px 0 0;font-size:14px;color:#dbe9f7}</style>
+<script>
+{
+const links=[...document.querySelectorAll(".toc a")];
+const ids=["programme","theme","fil-rouge","horaire","relais","themes","fonctionnement","comite","besoins","interne"];
+const mark=()=>{let cur="top";for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=innerHeight*0.3)cur=id}
+links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+cur))};
+let tick=false;addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(()=>{mark();tick=false})}},{passive:true});mark();
+}
+{
+const g=document.getElementById('tables'),N='http://www.w3.org/2000/svg';
+const T=[{x:150,y:113,l:'A',s:'méthodes',c:'AAAAAAAA',lead:'A'},{x:150,y:283,l:'B',s:'terrain',c:'BBBBBBBB',lead:'B'},{x:470,y:118,l:'A+B',s:'mixte',c:'ABABABAB',lead:'A'},{x:470,y:276,l:'A+B',s:'mixte',c:'BABABABA',lead:'B'}];
+const el=(n,a)=>{const e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+for(const t of T){
+g.appendChild(el('circle',{cx:t.x,cy:t.y,r:50,fill:'var(--soft)',stroke:'var(--ink)','stroke-width':2}));
+[...t.c].forEach((k,i)=>{const a=i*Math.PI/4-Math.PI/2;g.appendChild(el('circle',{cx:t.x+64*Math.cos(a),cy:t.y+64*Math.sin(a),r:i===0?11:9,fill:k==='A'?'var(--a)':'var(--b)',stroke:i===0?'var(--bg)':'none','stroke-width':3}))});
+const a=el('text',{x:t.x,y:t.y+2,'text-anchor':'middle','font-size':24,'font-weight':700,fill:'var(--ink)'});a.textContent=t.l;g.appendChild(a);
+const b=el('text',{x:t.x,y:t.y+22,'text-anchor':'middle','font-size':12,fill:'var(--mut)'});b.textContent=t.s;g.appendChild(b);
+}
+const n=el('text',{x:310,y:380,'text-anchor':'middle','font-size':12.5,fill:'var(--mut)'});n.textContent='Point du haut : la personne qui modère la table. Bleu : groupe A. Vert : groupe B.';g.appendChild(n);
+}
+</script>
+<script>
+{
+const TIPS={"cocarde": ["Cocardes", "Le cordon de couleur indique le profil : relève, partenaire citoyen, recherche, décision, industrie. La gommette indique la méthode ou le thème de prédilection. Les deux servent à composer des tables équilibrées."], "124-j1": ["1-2-4 après le keynote", "1 min seul·e, 2 min en paire, 4 min à quatre pour s'entendre sur une question. Le groupe l'envoie par le code QR posé sur la table ; la personne qui anime retient celles qui reviennent le plus."], "braindate-j1": ["Mur Braindate, à la pause du matin", "Le mur n'est pas vide : l'équipe y affiche d'avance une vingtaine de sujets recueillis à l'inscription. Chaque personne peut ajouter le sien (un besoin ou une offre, avec son nom) ou s'inscrire sous un sujet. Les rendez-vous de 20 minutes se font aux pauses ou au dîner, au coin Braindate."], "brassage": ["Brassage", "10 minutes. Chaque table se coupe en deux ; chaque moitié emporte ses questions et rejoint une moitié de table de l'autre groupe, sur le même thème. L'équipe colle les post-its « avant » au mur pendant ce temps."], "diner-j1": ["Dîner du jour 1", "Les tables mixtes du bloc 2 restent ensemble pour manger. En début de repas, la personne aux notes colle les post-its « après » au mur, en face des questions auxquelles ils répondent."], "commun": ["Mise en commun par thème", "10 min : les quatre tables d'un même thème, voisines dans la salle, se disent ce qui a le plus changé entre les questions du départ et les réponses trouvées, et choisissent un duo volontaire. 15 min : chaque duo le dit à la salle. 5 min : réactions."], "eclair": ["Présentations éclair", "3 minutes et une diapo par personne de la relève, groupées par thème. La dernière diapo pose une question à la salle et donne le numéro de l'affiche ou de la démo, s'il y en a une. On y répond sur post-it pendant la plage suivante."], "affiches": ["Affiches et démos en deux vagues", "Vague 1 (40 min) : la moitié des personnes qui présentent est à son affiche ou à sa démo, les autres visitent. Vague 2 (40 min) : on inverse. 10 minutes pour le jury et la transition. Café servi sur place."], "cocktail": ["Trouver sa place dans le réseau", "5 minutes d'explication, puis un panneau par chantier du RSN, plus le comité étudiant, le comité citoyen et les appels en cours. Sur chaque panneau : un code QR vers ce qui se fait déjà, et une feuille où inscrire son nom pour rejoindre un comité. Des membres du chantier en parlent, si possible."], "124-j2": ["1-2-4-All après le keynote inspirant", "1 min seul·e, 2 min en paire, 4 min à quatre sur « Qu'est-ce que ça m'inspire pour ici? ». Chaque groupe écrit son idée sur un post-it, puis quelques idées sont partagées avec la salle. Les questions à la personne conférencière se posent pendant ce partage et à la pause."], "braindate-j2": ["Braindate du jour 2", "Deux nouvelles colonnes : « Ce qui se fait ailleurs » et « Ce qu'on pourrait faire ensemble ». On peut y déposer des sujets dès le cocktail de la veille."], "diner-j2": ["Dîner du jour 2", "Les tables d'Inspiration d'ailleurs restent ensemble pour manger. Une consigne sur la table : faites parler la personne de la relève de votre table sur son projet."], "panel": ["Panel : inspiration d'ailleurs", "Trois personnes du reste du Canada ou de l'international, du côté décision, industrie ou partenariat citoyen, et la personne du keynote. Chacune pose son exemple en quelques minutes, puis elles discutent entre elles, avec une personne qui anime. Les 15 à 20 dernières minutes, questions de la salle par code QR."], "atelier-j2": ["Atelier en tables", "Une seule question, discutée librement, sans fiche : « Après ce qu'on a entendu hier et ce matin, qu'est-ce qu'on aimerait voir avancer, et qu'est-ce qui aiderait? ». Des feuilles blanches pour les notes. Dans les 5 dernières minutes, la table envoie ses une ou deux idées principales par code QR."], "commun-j2": ["Mise en commun en salle", "Les idées des tables s'affichent à l'écran au fur et à mesure. La personne qui anime lit ce qui ressort et invite quelques tables à en dire plus, avec un micro qui circule, sans minuteur. Les panélistes réagissent au fil de la conversation. Personne n'est obligé de parler, et toutes les idées restent visibles."], "mini-cloture": ["Mini-clôture", "30 minutes. La codirection dit ce qu'elle retient du mur du jour 1 et des idées de l'atelier, explique ce que le RSN va en faire, notamment dans ses chantiers, puis dit le mot de la fin."], "bloc1": ["Bloc 1 : écrire des questions pour l'autre groupe", "Chaque table part d'un thème, d'une situation concrète et d'une question de départ. Le but n'est pas d'arriver avec des réponses toutes faites, mais avec de bonnes questions pour l'autre groupe. Dans les 5 dernières minutes, la table choisit ses meilleures questions et les écrit sur des post-its « avant »."], "bloc2": ["Bloc 2 : les questions changent de camp", "Chaque moitié de table pose ses questions à l'autre moitié, et la table y répond ensemble : environ 20 minutes sur les questions de A, 20 minutes sur celles de B. Dans les 5 dernières minutes, les réponses et les pistes vont sur des post-its « après »."]};
+const pop=document.createElement('div');pop.className='pop';pop.id='pop';pop.setAttribute('role','tooltip');pop.hidden=true;document.body.appendChild(pop);
+let cur=null,hideT=null,shownAt=0;
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function show(a){clearTimeout(hideT);const t=TIPS[a.dataset.tip];if(!t)return;if(pop.hidden||cur!==a)shownAt=Date.now();cur=a;
+pop.innerHTML='<strong>'+esc(t[0])+'</strong>'+esc(t[1])+'<br><a href="'+a.getAttribute('href')+'">Voir le détail ↓</a>';
+pop.hidden=false;a.setAttribute('aria-describedby','pop');
+const r=a.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,vw=document.documentElement.clientWidth;
+let x=Math.max(12,Math.min(r.left,vw-w-12));let y=r.bottom+8;if(y+h>innerHeight-8&&r.top-h-8>0)y=r.top-h-8;
+pop.style.left=(x+scrollX)+'px';pop.style.top=(y+scrollY)+'px'}
+function close(){pop.hidden=true;if(cur)cur.removeAttribute('aria-describedby');cur=null}
+function hide(){clearTimeout(hideT);hideT=setTimeout(close,180)}
+const noHover=matchMedia('(hover: none)');
+document.querySelectorAll('a[data-tip]').forEach(a=>{
+a.addEventListener('mouseenter',()=>{if(!noHover.matches)show(a)});a.addEventListener('mouseleave',()=>{if(!noHover.matches)hide()});
+a.addEventListener('focus',()=>show(a));a.addEventListener('blur',()=>{if(!noHover.matches)hide()});
+a.addEventListener('click',e=>{if(noHover.matches&&(cur!==a||pop.hidden||Date.now()-shownAt<600)){e.preventDefault();show(a)}else close()})});
+pop.addEventListener('mouseenter',()=>clearTimeout(hideT));pop.addEventListener('mouseleave',()=>{if(!noHover.matches)hide()});
+pop.addEventListener('focusin',()=>clearTimeout(hideT));pop.addEventListener('click',e=>{if(e.target.closest('a'))close()});
+document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!e.target.closest('a[data-tip]'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('scroll',()=>{if(!pop.hidden&&!noHover.matches&&cur&&!cur.matches(':hover')&&!pop.matches(':hover'))close()},{passive:true});
+}
+</script>
+<script src="../commentaires.js" defer></script>
+</body>
+</html>

@@ -94,7 +94,7 @@ function render() {
   const n = all.length, people = new Set(all.map(c => (c.name || '').toLowerCase()).filter(Boolean)).size;
   $('stats').textContent = `${n} commentaire${n > 1 ? 's' : ''} · ${people} personne${people > 1 ? 's' : ''} nommée${people > 1 ? 's' : ''}` + (q ? ` · ${items.length} affiché${items.length > 1 ? 's' : ''}` : '');
   const groups = new Map();
-  for (const c of items) { const k = c.label || c.target; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(c); }
+  for (const c of items) { const k = pageOf(c) + ' · ' + (c.label || c.target); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(c); }
   const list = $('list'); list.replaceChildren();
   if (!items.length) list.append(el('p', 'msg', n ? 'Aucun résultat.' : 'Aucun commentaire pour l’instant.'));
   for (const [label, cs] of groups) {
@@ -122,10 +122,12 @@ async function remove(c, btn) {
   } catch (e) { btn.disabled = false; $('msg').textContent = e.message; $('msg').className = 'msg err'; }
 }
 
+function pageOf(c) { return String(c.target || '').startsWith('court:') ? 'Version courte' : 'Version complète'; }
+
 function csv() {
   const cell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
-  const rows = [['Date', 'Section', 'Nom', 'Commentaire']]
-    .concat([...all].sort((a, b) => a.date.localeCompare(b.date)).map(c => [fmt(c.date), c.label || c.target, c.name || 'Anonyme', c.text]));
+  const rows = [['Date', 'Page', 'Section', 'Nom', 'Commentaire']]
+    .concat([...all].sort((a, b) => a.date.localeCompare(b.date)).map(c => [fmt(c.date), pageOf(c), c.label || c.target, c.name || 'Anonyme', c.text]));
   const text = '﻿' + rows.map(r => r.map(cell).join(';')).join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));

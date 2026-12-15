@@ -4,6 +4,12 @@
 (() => {
   const API = location.hostname.endsWith('github.io') ? 'https://js2027-canevas.vercel.app' : '';
   const NAME_KEY = 'cm-name';
+  // Chaque page a ses propres commentaires : <script src="commentaires.js" data-page="court">
+  // préfixe les sections par « court: ». Sans data-page (page complète), on garde les clés d'origine.
+  const SCRIPT = document.currentScript;
+  const PAGE = (SCRIPT && SCRIPT.dataset.page) || '';
+  const PREFIX = PAGE ? PAGE + ':' : '';
+  const ofPage = c => PREFIX ? String(c.target || '').startsWith(PREFIX) : !String(c.target || '').includes(':');
 
   // ---------- Styles ----------
   const css = `
@@ -157,7 +163,7 @@
   const used = new Set();
   function register(el, label, baseKey, place) {
     if (!label) return;
-    let key = baseKey || slug(label), k = key, n = 2;
+    let key = PREFIX + (baseKey || slug(label)), k = key, n = 2;
     while (used.has(k)) k = key + '-' + n++;
     used.add(k);
     const btn = h('button', { type: 'button', class: 'cm-btn', 'data-cm': k });
@@ -210,7 +216,7 @@
       const r = await fetch(API + '/api/comments', { headers: { accept: 'application/json' } });
       if (!r.ok) throw new Error(r.status);
       const data = await r.json();
-      const server = Array.isArray(data.comments) ? data.comments : [];
+      const server = (Array.isArray(data.comments) ? data.comments : []).filter(ofPage);
       const ids = new Set(server.map(c => c.id));
       for (const id of [...mine.keys()]) if (ids.has(id)) mine.delete(id);
       comments = server.concat([...mine.values()]);
@@ -256,7 +262,7 @@
   const note = h('div', { class: 'cm-note' });
   note.innerHTML = '<b>Pour commenter :</b> cliquez sur la bulle ' +
     '<span style="display:inline-block;width:15px;height:15px;vertical-align:-2px">' + ICON + '</span>' +
-    ' à côté d’un titre, d’une ligne de l’horaire ou d’un thème, puis écrivez votre nom et votre commentaire. ' +
+    (document.querySelector('main tbody') ? ' à côté d’un titre, d’une ligne de l’horaire ou d’un thème' : ' à côté d’un titre ou d’une ligne du programme') + ', puis écrivez votre nom et votre commentaire. ' +
     'Les bulles de couleur montrent les initiales des personnes qui ont déjà commenté : passez la souris dessus pour les lire. ' +
     'Pas besoin de compte. Les commentaires sont visibles par toutes les personnes qui ont le lien de cette page.';
   document.body.prepend(note);
