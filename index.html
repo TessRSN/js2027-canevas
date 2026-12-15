@@ -68,7 +68,10 @@ a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}:targ
 .row b{display:block;font-size:16.5px}
 .row p{margin:2px 0 0;font-size:14px;color:var(--mut)}
 .row p b.grp{display:inline;color:var(--ink);font-size:inherit}
-.row ul.th{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--ink)}
+.tip{font:inherit;color:var(--ink);cursor:help;background:light-dark(#fff1c2,#3b3112);border:0;border-bottom:2px solid var(--yel);padding:0 2px;border-radius:2px}
+.tip:hover,.tip:focus-visible,.tip[aria-expanded=true]{background:var(--yel);color:#1b1f24}
+.pop{position:absolute;z-index:45;width:max-content;max-width:min(360px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-top:4px solid var(--yel);box-shadow:0 10px 28px rgba(0,0,0,.2);padding:12px 14px;font-size:14.5px;line-height:1.5;border-radius:4px}
+.pop strong{display:block;color:var(--head);font-size:15px}.pop ul{margin:6px 0 0;padding-left:18px}
 .pl{border-left-color:var(--blue)}.tb{border-left-color:var(--yel)}.rz{border-left-color:var(--rule)}.ex{border-left-color:var(--acc);background:var(--gsoft)}
 .opt{opacity:.8}
 .lien{display:block;margin-top:4px;font-size:13px;color:var(--fil);font-style:italic}
@@ -126,7 +129,7 @@ main a[href^="#"]:not(.com)::after{content:" ↓";font-size:.85em}
 <p>Chaque moment clé répond à une étape de la question et s'appuie sur ce qui précède : dans le programme, la mention « ↳ s'appuie sur » montre ces liens.</p>
 <ol class="fil">
 <li><small>Jour 1 · keynote</small><b>Où en est-on?</b><span>Les promesses et les limites de la santé numérique, pour les personnes et pour le système.</span></li>
-<li><small>Jour 1 · réflexion en tables</small><b>Qui a besoin de quoi?</b><span>Les questions de la recherche rencontrent les besoins du terrain, sur six grandes thématiques.</span></li>
+<li><small>Jour 1 · réflexion en tables</small><b>Qui a besoin de quoi?</b><span>Les questions de la recherche rencontrent les besoins du terrain, sur de grandes thématiques.</span></li>
 <li><small>Jour 1 · présentation des résultats</small><b>Qu'a-t-on appris ensemble?</b><span>Ce qui ressort de la réflexion, thématique par thématique.</span></li>
 <li class="j2"><small>Jour 2 · keynote</small><b>Qu'est-ce qui nous inspire?</b><span>De nouvelles perspectives, et ce qu'elles inspirent pour ici.</span></li>
 <li class="j2"><small>Jour 2 · panel et atelier</small><b>Que peut-on faire ensemble?</b><span>Des exemples venus d'ailleurs, en prévention et promotion de la santé, puis ce qu'on aimerait voir avancer ici.</span></li>
@@ -141,8 +144,7 @@ main a[href^="#"]:not(.com)::after{content:" ↓";font-size:.85em}
 <div class="row pl"><div class="t">9 h 00<small>20 min</small></div><div><b>Ouverture et allocution</b><p>Reconnaissance territoriale et mot du RSN, puis 15 min d'allocution d'une personne invitée d'honneur. <a class="com" href="#q-invites">Comité · personne à inviter</a></p></div></div>
 <div class="row pl"><div class="t">9 h 20<small>60 min</small></div><div><span class="fr">Fil rouge · Où en est-on?</span><b>Keynote d'ouverture</b><p>Une personne du Québec, francophone, suivie d'un échange avec la salle. <a class="com" href="#q-invites">Comité · nom à proposer</a></p></div></div>
 <div class="row rz"><div class="t">10 h 20<small>30 min</small></div><div><b>Pause réseautage</b></div></div>
-<div class="row tb"><div class="t">10 h 50<small>1 h 40</small></div><div><span class="fr">Fil rouge · Qui a besoin de quoi?</span><b>Réflexion sur six grandes thématiques</b><p>D'abord en tables d'expertise, puis en tables mixtes. Deux types de tables se rencontrent : <b class="grp">méthodes et décision</b> (méthodologie, IA et données, génie, industrie, décision) et <b class="grp">terrain et expérience</b> (sciences sociales, santé des populations, milieux cliniques, partenaires citoyens). Thématiques proposées :</p>
-<ul class="th"><li>Mes données, qui les voit?</li><li>L'IA et la place de l'humain</li><li>Prévenir avec les objets du quotidien</li><li>Rejoindre les personnes qu'on ne rejoint pas</li><li>Du projet de recherche au quotidien</li><li>Un numérique responsable et durable</li></ul></div></div>
+<div class="row tb"><div class="t">10 h 50<small>1 h 40</small></div><div><span class="fr">Fil rouge · Qui a besoin de quoi?</span><b>Réflexion sur de grandes thématiques</b><p>Des <button type="button" class="tip" aria-expanded="false" aria-controls="pop-th">grandes thématiques</button> choisies par le comité scientifique, chacune abordée sous deux angles : des tables <b class="grp">méthodes et décision</b> (méthodologie, IA et données, génie, industrie, décision) et des tables <b class="grp">terrain et expérience</b> (sciences sociales, santé des populations, milieux cliniques, partenaires citoyens). Les deux se mélangent ensuite en tables mixtes, sur la même thématique.</p></div></div>
 <div class="row rz"><div class="t">12 h 30<small>1 h 15</small></div><div><b>Dîner</b></div></div>
 <div class="row pl"><div class="t">13 h 45<small>30 min</small></div><div><span class="fr">Fil rouge · Qu'a-t-on appris ensemble?</span><b>Présentation des résultats</b><p>Ce qui ressort de chaque thématique, présenté à la salle.</p><span class="lien">↳ s'appuie sur la réflexion du matin</span></div></div>
 <div class="row pl"><div class="t">14 h 15<small>30 min</small></div><div><span class="vt">Vitrine</span><b>Présentations éclair de la relève</b><p>3 min et une diapo par personne, reçues par appel.</p></div></div>
@@ -206,6 +208,24 @@ const ids=["theme","fil-rouge","horaire","comite"];
 const mark=()=>{let cur="top";for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=innerHeight*0.3)cur=id}
 links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+cur))};
 let tick=false;addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(()=>{mark();tick=false})}},{passive:true});mark();
+}
+</script>
+<div class="pop" id="pop-th" hidden><strong>Exemples de thématiques possibles</strong><ul><li>Mes données, qui les voit?</li><li>L'IA et la place de l'humain</li><li>Prévenir avec les objets du quotidien</li><li>Rejoindre les personnes qu'on ne rejoint pas</li><li>Du projet de recherche au quotidien</li><li>Un numérique responsable et durable</li></ul></div>
+<script>
+{
+const tip=document.querySelector('.tip'),pop=document.getElementById('pop-th'),touch=matchMedia('(hover: none)');let timer;
+const show=()=>{clearTimeout(timer);pop.hidden=false;tip.setAttribute('aria-expanded','true');
+const r=tip.getBoundingClientRect(),vw=document.documentElement.clientWidth,h=pop.offsetHeight;
+const x=Math.max(12,Math.min(r.left,vw-pop.offsetWidth-12));let y=r.bottom+8;if(y+h>innerHeight-8&&r.top-h-8>0)y=r.top-h-8;
+pop.style.left=(x+scrollX)+'px';pop.style.top=(y+scrollY)+'px'};
+const close=()=>{clearTimeout(timer);pop.hidden=true;tip.setAttribute('aria-expanded','false')};
+const later=()=>{clearTimeout(timer);timer=setTimeout(close,200)};
+for(const e of [tip,pop]){e.addEventListener('mouseenter',()=>{if(!touch.matches)show()});e.addEventListener('mouseleave',()=>{if(!touch.matches)later()})}
+tip.addEventListener('click',()=>{if(touch.matches&&!pop.hidden)close();else show()});
+tip.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!pop.hidden){e.preventDefault();close()}});
+tip.addEventListener('blur',later);
+document.addEventListener('click',e=>{if(!pop.contains(e.target)&&e.target!==tip)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 }
 </script>
 <script src="commentaires.js" data-page="court" defer></script>
