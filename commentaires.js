@@ -60,9 +60,14 @@
   style.textContent = css + `
 .cm-btn.has{opacity:1;background:transparent;border:0;padding:0 2px;gap:0;color:var(--ink,#1b1f24)}
 .cm-btn.has:hover .cm-av,.cm-btn.has:focus-visible .cm-av{transform:translateY(-2px)}
-.cm-av{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:700 11.5px/1 inherit;font-family:inherit;letter-spacing:.02em;box-shadow:0 0 0 2px var(--bg,#fff);transition:transform .12s;flex:none}
-.cm-btn.has .cm-av+.cm-av{margin-left:-7px}
-.cm-more{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;margin-left:-7px;border-radius:13px;background:#FFCC4E;color:#1b1f24;font:700 11.5px/1 inherit;font-family:inherit;box-shadow:0 0 0 2px var(--bg,#fff)}
+.cm-av{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;border-radius:12px 12px 12px 3px;color:#fff;font:700 11.5px/1 inherit;font-family:inherit;letter-spacing:.02em;box-shadow:0 0 0 2px var(--bg,#fff);transition:transform .12s;flex:none}
+.cm-btn.has .cm-av+.cm-av{margin-left:-5px}
+.cm-av,.cm-more{position:relative}
+.cm-av::after,.cm-more::after{content:"";position:absolute;left:1px;bottom:-5px;width:8px;height:6px;background:inherit;clip-path:polygon(0 0,100% 0,0 100%)}
+.cm-add{display:inline-grid;place-items:center;width:30px;height:22px;margin-left:8px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:999px;opacity:.55;transition:opacity .15s}
+.cm-add svg{width:15px;height:15px}
+.cm-btn.has:hover .cm-add,.cm-btn.has:focus-visible .cm-add{opacity:1}
+.cm-more{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;margin-left:-5px;border-radius:12px 12px 12px 3px;background:#FFCC4E;color:#1b1f24;font:700 11.5px/1 inherit;font-family:inherit;box-shadow:0 0 0 2px var(--bg,#fff)}
 .day h3 .cm-btn.has{color:#fff}
 .cm-pop{position:absolute;z-index:45;width:min(360px,calc(100vw - 24px));background:var(--bg,#fff);color:var(--ink,#1b1f24);border:1px solid var(--rule,#dfe3e8);border-top:4px solid #FFCC4E;box-shadow:0 10px 28px rgba(0,0,0,.2);padding:10px 14px 12px;font-size:14.5px;line-height:1.5;border-radius:4px}
 .cm-pop .cm-pi{display:grid;grid-template-columns:26px 1fr;gap:0 10px;padding:8px 0;border-bottom:1px solid var(--rule,#dfe3e8)}
@@ -80,16 +85,26 @@
   document.head.appendChild(style);
 
   // Pastille d'initiales, couleur stable par nom.
-  const COLORS = ['#003469', '#0061AF', '#00804A', '#b9443e', '#6B4FA8', '#A35F00', '#00707A', '#8A3D6B'];
+  const COLORS = ['#0061AF', '#00804A', '#C0392B', '#6B4FA8', '#B35C00', '#00707A', '#A3306B', '#003469', '#5E6B00', '#7A4A2A', '#2E7D9A', '#8E44AD'];
+  const colorMap = new Map(); // nom → couleur, attribuée dans l'ordre du premier commentaire
+  const personKey = name => String(name || '').trim().toLowerCase();
+  function assignColors(list) {
+    colorMap.clear();
+    for (const c of [...list].sort((a, b) => a.date.localeCompare(b.date))) {
+      const k = personKey(c.name);
+      if (k && !colorMap.has(k)) colorMap.set(k, COLORS[colorMap.size % COLORS.length]);
+    }
+  }
   const initials = name => {
     const w = String(name || '').replace(/\(.*?\)/g, ' ').replace(/[^\p{L}\p{N}\s'-]/gu, ' ').trim().split(/[\s'-]+/).filter(Boolean);
     if (!w.length) return '?';
     return (w.length === 1 ? w[0].slice(0, 2) : w[0][0] + w[w.length - 1][0]).toUpperCase();
   };
   const colorFor = name => {
-    const s = String(name || '').trim().toLowerCase();
-    if (!s) return '#8b95a3';
-    let x = 0; for (const ch of s) x = (x * 31 + ch.codePointAt(0)) >>> 0;
+    const k = personKey(name);
+    if (!k) return '#8b95a3';
+    if (colorMap.has(k)) return colorMap.get(k);
+    let x = 0; for (const ch of k) x = (x * 31 + ch.codePointAt(0)) >>> 0;
     return COLORS[x % COLORS.length];
   };
   const avatar = name => {
@@ -194,6 +209,7 @@
   const forKey = k => comments.filter(c => c.target === k).sort((a, b) => a.date.localeCompare(b.date));
 
   function refreshCounts() {
+    assignColors(comments);
     for (const t of targets.values()) {
       const items = forKey(t.key);
       const n = items.length;
@@ -207,7 +223,7 @@
       if (n) {
         people.slice(0, 3).forEach(p => t.btn.append(avatar(p.name)));
         if (people.length > 3) t.btn.append(h('span', { class: 'cm-more', 'aria-hidden': 'true' }, '+' + (people.length - 3)));
-        else if (n > people.length) t.btn.append(h('span', { class: 'cm-more', 'aria-hidden': 'true' }, String(n)));
+        const add = h('span', { class: 'cm-add', 'aria-hidden': 'true' }); add.innerHTML = ICON; t.btn.append(add);
       } else {
         t.btn.innerHTML = ICON;
       }
@@ -225,7 +241,7 @@
   note.innerHTML = '<b>Pour commenter :</b> cliquez sur la bulle ' +
     '<span style="display:inline-block;width:15px;height:15px;vertical-align:-2px">' + ICON + '</span>' +
     ' à côté d’un titre, d’une ligne de l’horaire ou d’un thème, puis écrivez votre nom et votre commentaire. ' +
-    'Les pastilles de couleur montrent les initiales des personnes qui ont déjà commenté : passez la souris dessus pour lire. ' +
+    'Les bulles de couleur montrent les initiales des personnes qui ont déjà commenté : passez la souris dessus pour les lire. ' +
     'Pas besoin de compte. Les commentaires sont visibles par toutes les personnes qui ont le lien de cette page.';
   document.body.prepend(note);
 
@@ -400,7 +416,7 @@
     }));
     const more = items.length - recent.length;
     pop.append(h('button', { type: 'button', onclick: () => { const k = popKey; closePop(); openFor(k); } },
-      more > 0 ? `Voir les ${items.length} commentaires et répondre →` : 'Répondre ou lire en entier →'));
+      more > 0 ? `Voir les ${items.length} commentaires ou en ajouter un →` : 'Ajouter un commentaire →'));
   }
 
   function placePop(btn) {
