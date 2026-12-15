@@ -3,7 +3,7 @@
 // publient en même temps, la seconde relit le fichier et réessaie, rien n'est perdu.
 // Les fichiers dont le nom commence par « _ » ne deviennent pas des routes Vercel.
 
-import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
+import { get, put, head, BlobPreconditionFailedError } from '@vercel/blob';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
@@ -51,7 +51,7 @@ async function save(data, etag) {
 // Applique fn(data) et enregistre, en réessayant si quelqu'un a écrit entre-temps.
 export async function update(fn) {
   let lastError = null;
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 4; i++) {
     const { data, etag } = await load(true);
     const result = fn(data);
     try {
@@ -65,7 +65,13 @@ export async function update(fn) {
       await new Promise(r => setTimeout(r, Math.min(2000, 100 * 2 ** i) + Math.random() * 200));
     }
   }
-  throw new Error('Conflit d’écriture persistant : ' + (lastError && lastError.message));
+  let diag = '';
+  try {
+    const h = await head(PATH);
+    const r = await get(blobUrl ? blobUrl + '?v=' + Date.now() : PATH, { access: 'private', useCache: false });
+    diag = ` | head etag=${h.etag} at=${h.uploadedAt && h.uploadedAt.toISOString()} | get etag=${r && r.blob.etag} at=${r && r.blob.uploadedAt.toISOString()} status=${r && r.statusCode} age=${r && r.headers.get('age')} xcache=${r && r.headers.get('x-vercel-cache')}`;
+  } catch (e) { diag = ' | diag error ' + e.message; }
+  throw new Error('Conflit d’écriture persistant : ' + (lastError && lastError.message) + diag);
 }
 
 export function json(body, status = 200, headers = {}) {
