@@ -60,26 +60,27 @@
   style.textContent = css + `
 .cm-btn.has{opacity:1;background:transparent;border:0;padding:0 2px;gap:0;color:var(--ink,#1b1f24)}
 .cm-btn.has:hover .cm-av,.cm-btn.has:focus-visible .cm-av{transform:translateY(-2px)}
-.cm-av{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;border-radius:12px 12px 12px 3px;color:#fff;font:700 11.5px/1 inherit;font-family:inherit;letter-spacing:.02em;box-shadow:0 0 0 2px var(--bg,#fff);transition:transform .12s;flex:none}
+.cm-av{display:inline-block;width:32px;height:28px;flex:none;transition:transform .12s;vertical-align:middle}
+.cm-av svg{display:block;width:32px;height:28px;overflow:visible}
+.cm-av .ring{stroke:var(--bg,#fff);stroke-width:2.5}
 .cm-btn.has .cm-av+.cm-av{margin-left:-5px}
-.cm-av,.cm-more{position:relative}
-.cm-av::after,.cm-more::after{content:"";position:absolute;left:1px;bottom:-5px;width:8px;height:6px;background:inherit;clip-path:polygon(0 0,100% 0,0 100%)}
+
+
 .cm-add{display:inline-grid;place-items:center;width:30px;height:22px;margin-left:8px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:999px;opacity:.55;transition:opacity .15s}
 .cm-add svg{width:15px;height:15px}
 .cm-btn.has:hover .cm-add,.cm-btn.has:focus-visible .cm-add{opacity:1}
-.cm-more{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;margin-left:-5px;border-radius:12px 12px 12px 3px;background:#FFCC4E;color:#1b1f24;font:700 11.5px/1 inherit;font-family:inherit;box-shadow:0 0 0 2px var(--bg,#fff)}
 .day h3 .cm-btn.has{color:#fff}
 .cm-pop{position:absolute;z-index:45;width:min(360px,calc(100vw - 24px));background:var(--bg,#fff);color:var(--ink,#1b1f24);border:1px solid var(--rule,#dfe3e8);border-top:4px solid #FFCC4E;box-shadow:0 10px 28px rgba(0,0,0,.2);padding:10px 14px 12px;font-size:14.5px;line-height:1.5;border-radius:4px}
-.cm-pop .cm-pi{display:grid;grid-template-columns:26px 1fr;gap:0 10px;padding:8px 0;border-bottom:1px solid var(--rule,#dfe3e8)}
+.cm-pop .cm-pi{display:grid;grid-template-columns:32px 1fr;gap:0 10px;padding:8px 0;border-bottom:1px solid var(--rule,#dfe3e8)}
 .cm-pop .cm-pi:last-of-type{border-bottom:0}
-.cm-pop .cm-pi .cm-av{box-shadow:none}
+.cm-pop .cm-pi .cm-av .ring,.cm-c .cm-av .ring{stroke:none}
 .cm-pop .cm-pm{font-size:12.5px;color:var(--mut,#5a6270)}
 .cm-pop .cm-pm b{color:var(--head,#003469);font-size:13.5px;margin-right:6px}
 .cm-pop .cm-pt{white-space:pre-wrap;overflow-wrap:anywhere}
 .cm-pop button{margin-top:6px;border:0;background:none;padding:0;font:700 14px/1.4 inherit;font-family:inherit;color:var(--head,#003469);cursor:pointer}
 .cm-pop button:hover{text-decoration:underline}
-.cm-c{display:grid;grid-template-columns:26px 1fr;gap:0 10px}
-.cm-c .cm-av{box-shadow:none;margin-top:2px}
+.cm-c{display:grid;grid-template-columns:32px 1fr;gap:0 10px}
+.cm-c .cm-av{margin-top:1px}
 @media print{.cm-pop{display:none!important}}
 `;
   document.head.appendChild(style);
@@ -107,14 +108,29 @@
     let x = 0; for (const ch of k) x = (x * 31 + ch.codePointAt(0)) >>> 0;
     return COLORS[x % COLORS.length];
   };
-  const avatar = name => {
+  // Bulle de commentaire dessinée d'un seul trait (corps arrondi + pointe), initiales au centre.
+  const BUBBLE = 'M11.5 1H20.5A10.5 10.5 0 0 1 20.5 22H13L4.5 27.5L5.2 19.9A10.5 10.5 0 0 1 11.5 1Z';
+  const bubble = (label, fill, ink, cls) => {
     const e = document.createElement('span');
-    e.className = 'cm-av';
-    e.style.background = colorFor(name);
-    e.textContent = initials(name);
+    e.className = cls;
     e.setAttribute('aria-hidden', 'true');
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 32 28');
+    const ring = document.createElementNS(NS, 'path');
+    ring.setAttribute('d', BUBBLE); ring.setAttribute('class', 'ring'); ring.setAttribute('fill', 'none');
+    const body = document.createElementNS(NS, 'path');
+    body.setAttribute('d', BUBBLE); body.setAttribute('fill', fill);
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', '16'); t.setAttribute('y', '11.8');
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('dominant-baseline', 'central');
+    t.setAttribute('fill', ink); t.setAttribute('font-size', label.length > 2 ? '10' : '11.5'); t.setAttribute('font-weight', '700');
+    t.textContent = label;
+    svg.append(ring, body, t);
+    e.append(svg);
     return e;
   };
+  const avatar = name => bubble(initials(name), colorFor(name), '#fff', 'cm-av');
 
   const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>';
 
@@ -222,7 +238,7 @@
       t.btn.replaceChildren();
       if (n) {
         people.slice(0, 3).forEach(p => t.btn.append(avatar(p.name)));
-        if (people.length > 3) t.btn.append(h('span', { class: 'cm-more', 'aria-hidden': 'true' }, '+' + (people.length - 3)));
+        if (people.length > 3) t.btn.append(bubble('+' + (people.length - 3), '#FFCC4E', '#1b1f24', 'cm-av cm-more'));
         const add = h('span', { class: 'cm-add', 'aria-hidden': 'true' }); add.innerHTML = ICON; t.btn.append(add);
       } else {
         t.btn.innerHTML = ICON;
