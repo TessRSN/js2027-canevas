@@ -60,6 +60,7 @@ export async function POST(request) {
     return json({ ok: true, comment }, 201, h);
   } catch (e) {
     console.error(e);
-    return json({ error: 'Le commentaire n’a pas pu être enregistré. Réessayez dans un instant.' }, 500, h);
+    const detail = String((e && (e.name + ': ' + e.message)) || e).slice(0, 300);
+    return json({ error: 'Le commentaire n’a pas pu être enregistré. Réessayez dans un instant.', detail }, 500, h);
   }
 }

@@ -18,13 +18,19 @@ async function readText(stream) {
   return await new Response(stream).text();
 }
 
-export async function load() {
+let blobUrl = null; // adresse complète du fichier, connue après la première lecture
+
+// fresh = true : relecture qui ne doit jamais venir d'un cache (avant une écriture).
+// Un paramètre unique dans l'adresse force la lecture à la source.
+export async function load(fresh = false) {
   if (LOCAL) {
     await new Promise(r => setTimeout(r, Math.random() * 20)); // latence simulée
     const s = localRead();
     return s ? { data: JSON.parse(s), etag: localEtag(s) } : { data: { comments: [] }, etag: null };
   }
-  const res = await get(PATH, { access: 'private', useCache: false });
+  const target = fresh && blobUrl ? blobUrl + '?v=' + Date.now() + Math.random().toString(36).slice(2) : PATH;
+  const res = await get(target, { access: 'private', useCache: false });
+  if (res && res.blob && res.blob.url) blobUrl = res.blob.url.split('?')[0];
   if (!res || res.statusCode !== 200) return { data: { comments: [] }, etag: null };
   return { data: JSON.parse(await readText(res.stream)), etag: res.blob.etag };
 }
@@ -44,8 +50,9 @@ async function save(data, etag) {
 
 // Applique fn(data) et enregistre, en réessayant si quelqu'un a écrit entre-temps.
 export async function update(fn) {
-  for (let i = 0; i < 10; i++) {
-    const { data, etag } = await load();
+  let lastError = null;
+  for (let i = 0; i < 12; i++) {
+    const { data, etag } = await load(true);
     const result = fn(data);
     try {
       await save(data, etag);
@@ -53,10 +60,12 @@ export async function update(fn) {
     } catch (e) {
       const conflict = e instanceof BlobPreconditionFailedError || /already exists|precondition/i.test(String(e && e.message));
       if (!conflict) throw e;
-      await new Promise(r => setTimeout(r, 80 + Math.random() * 250));
+      lastError = e;
+      // Attente croissante (0,1 s → 2 s) : couvre aussi un cache lent à se rafraîchir.
+      await new Promise(r => setTimeout(r, Math.min(2000, 100 * 2 ** i) + Math.random() * 200));
     }
   }
-  throw new Error('Trop de publications simultanées, réessayez.');
+  throw new Error('Conflit d’écriture persistant : ' + (lastError && lastError.message));
 }
 
 export function json(body, status = 200, headers = {}) {
