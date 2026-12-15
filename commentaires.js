@@ -57,8 +57,49 @@
 @media print{.cm-btn,.cm-fab,.cm-panel,.cm-note{display:none!important}}
 `;
   const style = document.createElement('style');
-  style.textContent = css;
+  style.textContent = css + `
+.cm-btn.has{opacity:1;background:transparent;border:0;padding:0 2px;gap:0;color:var(--ink,#1b1f24)}
+.cm-btn.has:hover .cm-av,.cm-btn.has:focus-visible .cm-av{transform:translateY(-2px)}
+.cm-av{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:700 11.5px/1 inherit;font-family:inherit;letter-spacing:.02em;box-shadow:0 0 0 2px var(--bg,#fff);transition:transform .12s;flex:none}
+.cm-btn.has .cm-av+.cm-av{margin-left:-7px}
+.cm-more{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;margin-left:-7px;border-radius:13px;background:#FFCC4E;color:#1b1f24;font:700 11.5px/1 inherit;font-family:inherit;box-shadow:0 0 0 2px var(--bg,#fff)}
+.day h3 .cm-btn.has{color:#fff}
+.cm-pop{position:absolute;z-index:45;width:min(360px,calc(100vw - 24px));background:var(--bg,#fff);color:var(--ink,#1b1f24);border:1px solid var(--rule,#dfe3e8);border-top:4px solid #FFCC4E;box-shadow:0 10px 28px rgba(0,0,0,.2);padding:10px 14px 12px;font-size:14.5px;line-height:1.5;border-radius:4px}
+.cm-pop .cm-pi{display:grid;grid-template-columns:26px 1fr;gap:0 10px;padding:8px 0;border-bottom:1px solid var(--rule,#dfe3e8)}
+.cm-pop .cm-pi:last-of-type{border-bottom:0}
+.cm-pop .cm-pi .cm-av{box-shadow:none}
+.cm-pop .cm-pm{font-size:12.5px;color:var(--mut,#5a6270)}
+.cm-pop .cm-pm b{color:var(--head,#003469);font-size:13.5px;margin-right:6px}
+.cm-pop .cm-pt{white-space:pre-wrap;overflow-wrap:anywhere}
+.cm-pop button{margin-top:6px;border:0;background:none;padding:0;font:700 14px/1.4 inherit;font-family:inherit;color:var(--head,#003469);cursor:pointer}
+.cm-pop button:hover{text-decoration:underline}
+.cm-c{display:grid;grid-template-columns:26px 1fr;gap:0 10px}
+.cm-c .cm-av{box-shadow:none;margin-top:2px}
+@media print{.cm-pop{display:none!important}}
+`;
   document.head.appendChild(style);
+
+  // Pastille d'initiales, couleur stable par nom.
+  const COLORS = ['#003469', '#0061AF', '#00804A', '#b9443e', '#6B4FA8', '#A35F00', '#00707A', '#8A3D6B'];
+  const initials = name => {
+    const w = String(name || '').replace(/\(.*?\)/g, ' ').replace(/[^\p{L}\p{N}\s'-]/gu, ' ').trim().split(/[\s'-]+/).filter(Boolean);
+    if (!w.length) return '?';
+    return (w.length === 1 ? w[0].slice(0, 2) : w[0][0] + w[w.length - 1][0]).toUpperCase();
+  };
+  const colorFor = name => {
+    const s = String(name || '').trim().toLowerCase();
+    if (!s) return '#8b95a3';
+    let x = 0; for (const ch of s) x = (x * 31 + ch.codePointAt(0)) >>> 0;
+    return COLORS[x % COLORS.length];
+  };
+  const avatar = name => {
+    const e = document.createElement('span');
+    e.className = 'cm-av';
+    e.style.background = colorFor(name);
+    e.textContent = initials(name);
+    e.setAttribute('aria-hidden', 'true');
+    return e;
+  };
 
   const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>';
 
@@ -89,7 +130,11 @@
     while (used.has(k)) k = key + '-' + n++;
     used.add(k);
     const btn = h('button', { type: 'button', class: 'cm-btn', 'data-cm': k });
-    btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openFor(k); });
+    btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); closePop(); openFor(k); });
+    btn.addEventListener('mouseenter', () => { if (!noHover.matches) showPop(k); });
+    btn.addEventListener('mouseleave', () => { if (!noHover.matches) hidePop(); });
+    btn.addEventListener('focus', () => { if (btn.matches(':focus-visible')) showPop(k); });
+    btn.addEventListener('blur', () => hidePop());
     place(btn);
     targets.set(k, { key: k, label, el, btn });
   }
@@ -150,12 +195,27 @@
 
   function refreshCounts() {
     for (const t of targets.values()) {
-      const n = forKey(t.key).length;
-      t.btn.innerHTML = ICON + (n ? `<span>${n}</span>` : '');
+      const items = forKey(t.key);
+      const n = items.length;
+      // Une pastille par personne (les plus récentes d'abord), 3 au maximum, puis « +N ».
+      const people = [];
+      for (const c of [...items].reverse()) {
+        const k = (c.name || '').trim().toLowerCase();
+        if (!people.some(p => p.k === k)) people.push({ k, name: c.name });
+      }
+      t.btn.replaceChildren();
+      if (n) {
+        people.slice(0, 3).forEach(p => t.btn.append(avatar(p.name)));
+        if (people.length > 3) t.btn.append(h('span', { class: 'cm-more', 'aria-hidden': 'true' }, '+' + (people.length - 3)));
+        else if (n > people.length) t.btn.append(h('span', { class: 'cm-more', 'aria-hidden': 'true' }, String(n)));
+      } else {
+        t.btn.innerHTML = ICON;
+      }
       t.btn.classList.toggle('has', n > 0);
       t.btn.setAttribute('aria-label', `Commenter « ${t.label} »` + (n ? ` (${n} commentaire${n > 1 ? 's' : ''})` : ''));
-      t.btn.title = n ? `${n} commentaire${n > 1 ? 's' : ''}` : 'Ajouter un commentaire';
+      t.btn.title = n ? '' : 'Ajouter un commentaire';
     }
+    if (popKey && !pop.hidden) renderPop(popKey);
     const total = comments.length;
     fab.querySelector('span').textContent = total ? `Commentaires · ${total}` : 'Commentaires';
   }
@@ -165,6 +225,7 @@
   note.innerHTML = '<b>Pour commenter :</b> cliquez sur la bulle ' +
     '<span style="display:inline-block;width:15px;height:15px;vertical-align:-2px">' + ICON + '</span>' +
     ' à côté d’un titre, d’une ligne de l’horaire ou d’un thème, puis écrivez votre nom et votre commentaire. ' +
+    'Les pastilles de couleur montrent les initiales des personnes qui ont déjà commenté : passez la souris dessus pour lire. ' +
     'Pas besoin de compte. Les commentaires sont visibles par toutes les personnes qui ont le lien de cette page.';
   document.body.prepend(note);
 
@@ -252,8 +313,10 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) closePanel(); });
 
   const commentEl = c => h('div', { class: 'cm-c' },
-    h('div', { class: 'cm-meta' }, h('b', {}, c.name || 'Anonyme'), fmt(c.date)),
-    h('div', { class: 'cm-txt' }, c.text));
+    avatar(c.name),
+    h('div', {},
+      h('div', { class: 'cm-meta' }, h('b', {}, c.name || 'Anonyme'), fmt(c.date)),
+      h('div', { class: 'cm-txt' }, c.text)));
 
   function renderList() {
     list.replaceChildren();
@@ -317,6 +380,71 @@
     }
   });
   textIn.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) form.requestSubmit(); });
+
+  // ---------- Aperçu au survol ----------
+  const noHover = matchMedia('(hover: none)');
+  const pop = h('div', { class: 'cm-pop', role: 'tooltip', id: 'cm-pop' });
+  pop.hidden = true;
+  document.body.append(pop);
+  let popKey = null, popShowT = null, popHideT = null;
+  const MAX_POP = 3;
+
+  function renderPop(key) {
+    const items = forKey(key);
+    if (!items.length) { closePop(); return; }
+    const recent = items.slice(-MAX_POP);
+    pop.replaceChildren(...recent.map(c => {
+      const t = c.text.length > 220 ? c.text.slice(0, 220).trimEnd() + '…' : c.text;
+      return h('div', { class: 'cm-pi' }, avatar(c.name),
+        h('div', {}, h('div', { class: 'cm-pm' }, h('b', {}, c.name || 'Anonyme'), fmt(c.date)), h('div', { class: 'cm-pt' }, t)));
+    }));
+    const more = items.length - recent.length;
+    pop.append(h('button', { type: 'button', onclick: () => { const k = popKey; closePop(); openFor(k); } },
+      more > 0 ? `Voir les ${items.length} commentaires et répondre →` : 'Répondre ou lire en entier →'));
+  }
+
+  function placePop(btn) {
+    const r = btn.getBoundingClientRect(), w = pop.offsetWidth, ph = pop.offsetHeight;
+    const vw = document.documentElement.clientWidth;
+    const x = Math.max(12, Math.min(r.left, vw - w - 12));
+    let y = r.bottom + 8;
+    if (y + ph > innerHeight - 8 && r.top - ph - 8 > 0) y = r.top - ph - 8;
+    pop.style.left = (x + scrollX) + 'px';
+    pop.style.top = (y + scrollY) + 'px';
+  }
+
+  function showPop(key) {
+    clearTimeout(popHideT); clearTimeout(popShowT);
+    if (panel.classList.contains('open') || !forKey(key).length) return;
+    popShowT = setTimeout(() => {
+      const t = targets.get(key); if (!t) return;
+      if (popKey && popKey !== key) { const o = targets.get(popKey); if (o) o.btn.removeAttribute('aria-describedby'); }
+      popKey = key;
+      renderPop(key);
+      pop.hidden = false;
+      t.btn.setAttribute('aria-describedby', 'cm-pop');
+      placePop(t.btn);
+    }, popKey ? 0 : 120);
+  }
+  function closePop() {
+    clearTimeout(popShowT); clearTimeout(popHideT);
+    pop.hidden = true;
+    const t = popKey && targets.get(popKey); if (t) t.btn.removeAttribute('aria-describedby');
+    popKey = null;
+  }
+  function hidePop() { clearTimeout(popShowT); clearTimeout(popHideT); popHideT = setTimeout(closePop, 200); }
+
+  pop.addEventListener('mouseenter', () => clearTimeout(popHideT));
+  pop.addEventListener('mouseleave', () => { if (!noHover.matches) hidePop(); });
+  pop.addEventListener('focusin', () => clearTimeout(popHideT));
+  pop.addEventListener('focusout', e => { if (!pop.contains(e.relatedTarget)) hidePop(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) closePop(); });
+  addEventListener('scroll', () => {
+    if (pop.hidden) return;
+    const t = targets.get(popKey);
+    if (t && (t.btn.matches(':hover') || pop.matches(':hover') || pop.contains(document.activeElement) || document.activeElement === t.btn)) placePop(t.btn);
+    else closePop();
+  }, { passive: true });
 
   // ---------- Démarrage ----------
   scan();
