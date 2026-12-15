@@ -6,7 +6,7 @@
 <title>Canevas des Journées 2027</title>
 <meta name="claude:search" content="Version courte du canevas des Journées scientifiques du RSN 2027, pour approbation du contenu par le comité scientifique : le thème, le fil rouge, le programme des deux jours et les questions au comité. Aux couleurs du Réseau santé numérique.">
 <style>
-:root{color-scheme:light;--navy:#003469;--blue:#0061AF;--acc:#00A759;--fil:light-dark(#b9443e,#f08a80);--fildot:light-dark(#e07a6f,#f08a80);--acct:var(--head);--gsoft:light-dark(#e3f5eb,#0f2a1d);--yel:#FFCC4E;--bg:light-dark(#fff,#0a1626);--ink:light-dark(#1b1f24,#e9eef5);--head:light-dark(#003469,#9cc4ef);--mut:light-dark(#5a6270,#a3afbf);--rule:light-dark(#dfe3e8,#22324a)}
+:root{color-scheme:light;--navy:#003469;--blue:#0061AF;--acc:#00A759;--fil:light-dark(#b9443e,#f08a80);--fildot:light-dark(#e07a6f,#f08a80);--acct:var(--head);--gsoft:light-dark(#e3f5eb,#0f2a1d);--yel:#FFCC4E;--bg:light-dark(#fff,#0a1626);--ink:light-dark(#1b1f24,#e9eef5);--head:light-dark(#003469,#9cc4ef);--mut:light-dark(#5a6270,#a3afbf);--rule:light-dark(#dfe3e8,#22324a);--pause:#cdd5de}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "TT Commons Pro","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px);border-top:1px solid var(--rule)}
@@ -72,7 +72,7 @@ a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}:targ
 .tip:hover,.tip:focus-visible,.tip[aria-expanded=true]{background:var(--yel);color:#1b1f24}
 .pop{position:absolute;z-index:45;width:max-content;max-width:min(360px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-top:4px solid var(--yel);box-shadow:0 10px 28px rgba(0,0,0,.2);padding:12px 14px;font-size:14.5px;line-height:1.5;border-radius:4px}
 .pop strong{display:block;color:var(--head);font-size:15px}.pop ul{margin:6px 0 0;padding-left:18px}
-.pl{border-left-color:var(--blue)}.tb{border-left-color:var(--yel)}.rz{border-left-color:var(--rule)}.ex{border-left-color:var(--acc)}.ou{border-left-color:#8b95a3}
+.pl{border-left-color:var(--blue)}.tb{border-left-color:var(--yel)}.rz{border-left-color:var(--pause)}.ex{border-left-color:var(--acc)}.ou{border-left-color:#8b95a3}
 .opt{opacity:.8}
 .lien{display:block;margin-top:4px;font-size:13px;color:var(--fil);font-style:italic}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:14px}
@@ -81,7 +81,7 @@ a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}:targ
 .key+h2{margin-top:clamp(32px,4vw,52px)}
 .bar{display:flex;gap:3px;height:12px;margin:20px 0 18px}
 .bar span:first-child{border-radius:99px 0 0 99px}.bar span:last-child{border-radius:0 99px 99px 0}
-.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:16px 24px;margin:0;padding:0;list-style:none}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px 22px;margin:0;padding:0;list-style:none}
 .parts b,.parts span{display:block}.parts b{color:var(--head)}.parts span{font-size:14px;color:var(--mut)}.parts .n{color:var(--ink);font-size:15px;margin:2px 0}.parts .n strong{font-size:22px;color:var(--head)}
 .parts i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
 @media print{.bar span,.parts i,.key i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
@@ -169,7 +169,8 @@ main a[href^="#"]:not(.com)::after{content:" ↓";font-size:.85em}
 <div class="row pl"><div class="t">9 h 10<small>60 min</small></div><div><span class="fr">Fil rouge · Qu'est-ce qui nous inspire?</span><b>Keynote inspirant</b><p>Nouvelles perspectives et innovations en cours, suivi d'un échange : qu'est-ce que ça nous inspire pour ici? <a class="com" href="#q-invites">Comité · nom à proposer</a></p></div></div>
 <div class="row rz"><div class="t">10 h 10<small>30 min</small></div><div><b>Pause réseautage</b></div></div>
 <div class="row pl"><div class="t">10 h 40<small>50 min</small></div><div><span class="fr">Fil rouge · Que peut-on faire ensemble?</span><b>Panel : inspiration d'ailleurs, en prévention et promotion de la santé</b><p>Trois personnes venues du reste du Canada ou de l'international, avec la personne du keynote. Questions de la salle. <a class="com" href="#q-invites">Comité · panélistes à proposer</a></p><span class="lien">↳ s'appuie sur le keynote du matin</span></div></div>
-<div class="row tb"><div class="t">11 h 30<small>1 h</small></div><div><span class="fr">Fil rouge · Que peut-on faire ensemble?</span><b>Atelier en tables, puis retour en salle</b><p>« Qu'est-ce qu'on aimerait voir avancer, et qu'est-ce qui aiderait? » Les idées des tables sont ensuite discutées en salle, avec les panélistes.</p><span class="lien">↳ s'appuie sur ce qu'on a entendu hier et ce matin</span></div></div>
+<div class="row tb"><div class="t">11 h 30<small>35 min</small></div><div><span class="fr">Fil rouge · Que peut-on faire ensemble?</span><b>Atelier en tables</b><p>« Qu'est-ce qu'on aimerait voir avancer, et qu'est-ce qui aiderait? » Chaque table fait ressortir ses idées principales.</p><span class="lien">↳ s'appuie sur ce qu'on a entendu hier et ce matin</span></div></div>
+<div class="row pl"><div class="t">12 h 05<small>25 min</small></div><div><span class="fr">Fil rouge · Que peut-on faire ensemble?</span><b>Retour en salle avec les panélistes</b><p>Les panélistes reprennent les grandes questions ressorties des tables et en discutent avec la salle.</p><span class="lien">↳ s'appuie sur les idées de l'atelier</span></div></div>
 <div class="row rz"><div class="t">12 h 30<small>1 h 15</small></div><div><b>Dîner</b></div></div>
 <div class="row ex"><div class="t">13 h 45<small>60 min</small></div><div><span class="vt">Vitrine</span><b>Projets des membres réguliers du RSN</b><p>Des chercheuses et chercheurs membres présentent des projets reçus par appel.</p></div></div>
 <div class="row rz"><div class="t">14 h 45<small>30 min</small></div><div><b>Pause réseautage</b></div></div>
@@ -178,15 +179,16 @@ main a[href^="#"]:not(.com)::after{content:" ↓";font-size:.85em}
 <div class="row rz"><div class="t">16 h 00</div><div><b>Fin en douceur</b><p>Café et échanges libres, jusqu'à 16 h 30.</p></div></div>
 </div>
 </div>
-<div class="key"><span><i style="background:var(--blue)"></i>Plénière scientifique</span><span><i style="background:var(--yel)"></i>Ateliers et retours en commun</span><span><i style="background:var(--acc)"></i>Place aux membres du RSN</span><span><i style="background:#8b95a3"></i>Ouvertures et clôtures</span><span><i style="background:var(--rule)"></i>Pauses, repas et réseautage</span><span><span class="com">Comité · …</span> réflexion attendue du comité scientifique</span></div>
+<div class="key"><span><i style="background:var(--blue)"></i>Plénière scientifique</span><span><i style="background:var(--yel)"></i>Ateliers et retours en commun</span><span><i style="background:var(--acc)"></i>Place aux membres du RSN</span><span><i style="background:#8b95a3"></i>Ouvertures et clôtures</span><span><i style="background:var(--pause)"></i>Pauses, repas et réseautage</span><span><span class="com">Comité · …</span> réflexion attendue du comité scientifique</span></div>
 <h2 id="temps">La répartition du temps</h2>
-<p>Comment se partagent les 10 h 30 de contenu des deux jours. Les accueils, les pauses, les repas et le cocktail ne sont pas comptés.</p>
-<div class="bar" role="img" aria-label="Répartition du temps : plénières scientifiques 27 %, ateliers et retours en commun 30 %, place aux membres du RSN 31 %, ouvertures et clôtures 12 %."><span style="flex:170 1 0;background:var(--blue)"></span><span style="flex:190 1 0;background:var(--yel)"></span><span style="flex:195 1 0;background:var(--acc)"></span><span style="flex:75 1 0;background:#8b95a3"></span></div>
+<p>Comment se partagent les deux journées, de 9&nbsp;h à 16&nbsp;h&nbsp;30. L'accueil du matin et le cocktail ne sont pas comptés.</p>
+<div class="bar" role="img" aria-label="Répartition du temps : plénières scientifiques 22 %, ateliers et retours en commun 18 %, place aux membres du RSN 22 %, ouvertures et clôtures 8 %, pauses, repas et réseautage 30 %."><span style="flex:195 1 0;background:var(--blue)"></span><span style="flex:165 1 0;background:var(--yel)"></span><span style="flex:195 1 0;background:var(--acc)"></span><span style="flex:75 1 0;background:#8b95a3"></span><span style="flex:270 1 0;background:var(--pause)"></span></div>
 <ul class="parts">
-<li><b><i style="background:var(--blue)"></i>Plénières scientifiques</b><span class="n"><strong>27 %</strong> · 2 h 50</span><span>Les deux keynotes et le panel.</span></li>
-<li><b><i style="background:var(--yel)"></i>Ateliers et retours en commun</b><span class="n"><strong>30 %</strong> · 3 h 10</span><span>La réflexion sur de grandes thématiques, la présentation de ses résultats et l'atelier du jour 2.</span></li>
-<li><b><i style="background:var(--acc)"></i>Place aux membres du RSN</b><span class="n"><strong>31 %</strong> · 3 h 15</span><span>Présentations éclair, affiches et démos, et prix de la relève ; projets des membres réguliers.</span></li>
-<li><b><i style="background:#8b95a3"></i>Ouvertures et clôtures</b><span class="n"><strong>12 %</strong> · 1 h 15</span><span>Allocution, mots d'ouverture et de clôture, mini-clôture.</span></li>
+<li><b><i style="background:var(--blue)"></i>Plénières scientifiques</b><span class="n"><strong>22 %</strong> · 3 h 15</span><span>Les deux keynotes, le panel et le retour en salle avec les panélistes.</span></li>
+<li><b><i style="background:var(--yel)"></i>Ateliers et retours en commun</b><span class="n"><strong>18 %</strong> · 2 h 45</span><span>La réflexion sur de grandes thématiques, la présentation de ses résultats et l'atelier du jour 2.</span></li>
+<li><b><i style="background:var(--acc)"></i>Place aux membres du RSN</b><span class="n"><strong>22 %</strong> · 3 h 15</span><span>Présentations éclair, affiches et démos, et prix de la relève ; projets des membres réguliers.</span></li>
+<li><b><i style="background:#8b95a3"></i>Ouvertures et clôtures</b><span class="n"><strong>8 %</strong> · 1 h 15</span><span>Allocution, mots d'ouverture et de clôture, mini-clôture.</span></li>
+<li><b><i style="background:var(--pause)"></i>Pauses, repas et réseautage</b><span class="n"><strong>30 %</strong> · 4 h 30</span><span>Trois pauses, deux dîners et la fin en douceur du jour 2.</span></li>
 </ul>
 </div>
 </section>
