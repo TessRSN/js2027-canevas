@@ -4,14 +4,14 @@
 import { randomUUID } from 'node:crypto';
 import { load, update, json } from './_store.js';
 
-const ALLOWED_ORIGINS = ['https://tessrsn.github.io'];
-
-function cors(request) {
-  const origin = request.headers.get('origin');
-  return ALLOWED_ORIGINS.includes(origin)
-    ? { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'GET, POST', 'access-control-allow-headers': 'content-type', vary: 'origin' }
-    : {};
-}
+// Copie GitHub Pages autorisée à lire et à publier. L'en-tête est toujours envoyé, quelle que
+// soit l'origine : la réponse GET est gardée en cache par le CDN et servie aux deux adresses.
+const CORS = {
+  'access-control-allow-origin': 'https://tessrsn.github.io',
+  'access-control-allow-methods': 'GET, POST',
+  'access-control-allow-headers': 'content-type',
+};
+const cors = () => CORS;
 
 const clean = (v, max) => String(v ?? '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max);
 
